@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Fingerprint, Heart, Layers3, RotateCcw, ScanLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, Fingerprint, Heart, Layers3, ScanLine, Sparkles, Wind, Footprints } from "lucide-react";
 import { motion, useInView } from "motion/react";
-import { useRef, useState, type CSSProperties } from "react";
-import { hypothesisKeys, hypothesisLabels, reflectionStatusLabels, supportChoices, type ExperienceCard, type HypothesisKey, type Reflection, type SupportChoice } from "../lib/agent";
+import { useRef, useState } from "react";
+import { hypothesisKeys, hypothesisLabels, supportChoices, type ExperienceCard, type HypothesisKey, type Reflection, type SupportChoice } from "../lib/agent";
 import { WorldMedia } from "./world-media";
 import { CinematicArchiveControls } from "./cinematic-archive-controls";
 import type { JourneyController } from "./use-support-journey";
@@ -13,14 +13,16 @@ const canvasVideo = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttw
 const archiveVideo = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260330_145725_08886141-ed95-4a8e-8d6d-b75eaadce638.mp4";
 
 const canvasLayers = {
-  facts: { x: 12, y: 53, color: "#b7e8ff", icon: ScanLine, hint: "先看看发生了什么。试着把你看见、听见的，和当时的猜测分开。" },
-  interpretation: { x: 37, y: 31, color: "#cdc2ff", icon: Layers3, hint: "你当时是怎么理解这件事的？同一件事也可能有别的读法。" },
-  emotion: { x: 63, y: 54, color: "#ffbbe1", icon: Heart, hint: "哪些词贴近你的感受？你也可以同时有几种感受。" },
-  needs: { x: 88, y: 30, color: "#ffe1a9", icon: Fingerprint, hint: "此刻你希望得到什么？如果还说不清，这一层可以留白。" },
-} satisfies Record<HypothesisKey, { x: number; y: number; color: string; icon: typeof Heart; hint: string }>;
+  facts: { index: "01", icon: ScanLine, hint: "先看看发生了什么。试着把你看见、听见的，和当时的猜测分开。" },
+  interpretation: { index: "02", icon: Layers3, hint: "你当时是怎么理解这件事的？同一件事也可能有别的读法。" },
+  emotion: { index: "03", icon: Heart, hint: "哪些词贴近你的感受？你也可以同时有几种感受。" },
+  needs: { index: "04", icon: Fingerprint, hint: "此刻你希望得到什么？如果还说不清，这一层可以留白。" },
+} satisfies Record<HypothesisKey, { index: string; icon: typeof Heart; hint: string }>;
 
+const reflectionStatus = { proposed: "待你确认的理解草稿", confirmed: "由你确认的理解", corrected: "由你修正的理解" };
 const archiveChoices = ["keep", "release", "next"] as const;
-const canvasStepMs = 1550;
+const archiveIcons = { keep: Heart, release: Wind, next: Footprints };
+const archiveDate = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric" });
 
 function BlurTitle({ lines, id, language, lineDelay = .42 }: {
   lines: readonly (readonly string[])[]; id: string; language?: string; lineDelay?: number;
@@ -46,7 +48,6 @@ function BlurTitle({ lines, id, language, lineDelay = .42 }: {
 
 export function CinematicCanvas({ draft, onOpenAgent }: { draft: Reflection | null; onOpenAgent: () => void }) {
   const [active, setActive] = useState<HypothesisKey>("facts");
-  const [playback, setPlayback] = useState(0);
   const layer = canvasLayers[active];
   const Icon = layer.icon;
 
@@ -59,35 +60,20 @@ export function CinematicCanvas({ draft, onOpenAgent }: { draft: Reflection | nu
           <p className="cr-badge cr-canvas-badge cr-enter"><Layers3 size={14} /> 心象画布 <span>MIND CANVAS</span></p>
           <BlurTitle lines={[["给感受", "一个形状。"]]} id="cr-canvas-title" />
           <p className="cr-description cr-enter cr-delay-copy">把一段经历分开来看。事实、解释、情绪与需要，可以由你重新命名。</p>
-          <div className="cr-canvas-workspace">
-            <div className="cr-starfield cr-canvas-constellation">
-              <div key={playback} role="group" aria-label="选择心象画布的理解层">
-                <svg className="cr-star-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  {hypothesisKeys.slice(1).map((key, index) => {
-                    const from = canvasLayers[hypothesisKeys[index]];
-                    const to = canvasLayers[key];
-                    return <path key={key} className="cr-canvas-link" d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`} vectorEffect="non-scaling-stroke"
-                      style={{ "--cr-link-delay": `${825 + index * canvasStepMs}ms`, stroke: to.color } as CSSProperties} />;
-                  })}
-                </svg>
-                {hypothesisKeys.map((key, index) => (
-                  <button type="button" key={key} className="cr-star-node cr-canvas-star" aria-pressed={key === active} aria-controls="cr-layer-details" onClick={() => setActive(key)}
-                    style={{ left: `${canvasLayers[key].x}%`, top: `${canvasLayers[key].y}%`, "--cr-starlight": canvasLayers[key].color, "--cr-star-delay": `${450 + index * canvasStepMs}ms` } as CSSProperties}>
-                    <span className="cr-star-mark" aria-hidden="true" />
-                    <span className="cr-star-label">{hypothesisLabels[key]}</span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="cr-canvas-replay" onClick={() => setPlayback((previous) => previous + 1)}>
-                <RotateCcw size={13} aria-hidden="true" />重播星轨
-              </button>
+          <div className="cr-canvas-workspace cr-enter cr-delay-actions">
+            <div className="cr-glass cr-layer-control" role="group" aria-label="选择心象画布的理解层">
+              {hypothesisKeys.map((key) => {
+                const LayerIcon = canvasLayers[key].icon;
+                return <button type="button" key={key} aria-pressed={key === active} aria-controls="cr-layer-details" onClick={() => setActive(key)}><LayerIcon size={15} />{hypothesisLabels[key]}</button>;
+              })}
             </div>
             <article id="cr-layer-details" className="cr-layer-details" aria-live="polite">
               <div key={active} className="cr-layer-body">
                 <span className="cr-layer-icon" aria-hidden="true"><Icon size={18} /></span>
                 <div>
                   <div className="cr-layer-meta">
-                    <span>{draft ? reflectionStatusLabels[draft.status] : "画布指引"}</span>
+                    <span>{layer.index} / 04</span>
+                    <span>{draft ? reflectionStatus[draft.status] : "画布指引"}</span>
                     {draft?.hypothesisSource === "demo" && <span>· 演示来源</span>}
                     {draft?.hypothesisSource === "fastapi" && <span>· 你的记录</span>}
                   </div>
@@ -108,9 +94,7 @@ export function CinematicCanvas({ draft, onOpenAgent }: { draft: Reflection | nu
 export function CinematicArchive({ cards, onOpenAgent, journey, persisted = false }: { cards: readonly ExperienceCard[]; onOpenAgent: () => void; journey?: JourneyController; persisted?: boolean }) {
   const [filter, setFilter] = useState<"all" | SupportChoice>("all");
   const cardHeading = useRef<HTMLHeadingElement>(null);
-  const showingExamples = cards.length === 0;
-  const allCards = showingExamples ? exampleExperienceCards : cards;
-  const visibleCards = allCards.filter((card) => filter === "all" || filter === card.choice)
+  const visibleCards = [...cards].filter((card) => filter === "all" || filter === card.choice)
     .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
 
   function showCards(choice: "all" | SupportChoice = "all") {
@@ -126,7 +110,7 @@ export function CinematicArchive({ cards, onOpenAgent, journey, persisted = fals
         <WorldMedia src={archiveVideo} poster="/images/archive-bg.jpg" position="right" />
         <div className="cr-archive-wash" aria-hidden="true" />
         <div className="cr-archive-content">
-          <p className="cr-badge cr-glass cr-enter"><span className="cr-badge-chip">{showingExamples ? "示例" : `${cards.length} 张`}</span> 成长档案 <span lang="en">GROWTH ARCHIVE</span></p>
+          <p className="cr-badge cr-glass cr-enter"><span className="cr-badge-chip">{cards.length} 张</span> 成长档案 <span lang="en">GROWTH ARCHIVE</span></p>
           <BlurTitle lines={[["What", "You", "Keep"], ["Becomes", "Light."]]} id="cr-archive-title" language="en" />
           <p className="cr-description cr-enter cr-delay-copy">把想带走的理解存成一张经历卡。再回头时，你可以看见当时如何照顾自己、为自己选了哪一步。</p>
           <div className="cr-archive-actions cr-enter cr-delay-actions">
