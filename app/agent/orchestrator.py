@@ -109,6 +109,8 @@ class AgentOrchestrator:
                 psychology_response = None
                 dependencies = None
                 generated = None
+                selection = None
+                current_canvas = None
                 if support:
                     builder, prepared, manifest, dependencies, correction = prepare_support(
                         record, self.sessions, request, self.settings)
@@ -131,9 +133,24 @@ class AgentOrchestrator:
                             source_id=generated.entry.value.understanding_id, revision=generated.entry.value.revision))
                         manifest.business_dependencies = dependencies.model_copy(deep=True)
                 else:
+                    # 长期记忆与画布只在普通聊天链路注入；心理流程的接缝排到后面。
+                    selection = self.memory.select(request.content)
+                    current_canvas = (
+                        self.canvas.latest_confirmed(str(session_id))
+                        if self.settings.canvas_enabled else None
+                    )
                     bundle = build_context(
                         record.session, list(record.drafts.values()), record.turn_sources,
                         request.content, request.request_id, self.settings.runtime_max_context_chars,
+                        memories=selection.memories,
+                        turn_memory_sources=record.turn_memory_sources,
+                        valid_memory_refs=self.memory.active_references(),
+                        excluded_memory_ids=selection.excluded_memory_ids,
+                        canvas=current_canvas,
+                        turn_canvas_sources=record.turn_canvas_sources,
+                        valid_canvas_refs=(
+                            self.canvas.active_references() if self.settings.canvas_enabled else None
+                        ),
                     )
                     manifest = bundle.manifest
                     self.engine.advance(workflow, "model_call")
@@ -173,6 +190,17 @@ class AgentOrchestrator:
                 commit_generated_understanding(record, generated)
                 record.session.messages.extend([user_message, assistant])
                 record.turn_sources[assistant_index] = dependencies.draft_refs if support else manifest.draft_references()
+                if selection is not None:
+                    references = selection.references()
+                    record.turn_memory_sources[assistant_index] = references
+                    if references:
+                        self.memory.touch(references)
+                else:
+                    record.turn_memory_sources[assistant_index] = []
+                record.turn_canvas_sources[assistant_index] = (
+                    [CanvasReference(canvas_id=current_canvas.canvas_id, revision=current_canvas.revision)]
+                    if current_canvas is not None else []
+                )
                 if support:
                     record.business_turn_sources[assistant_index] = dependencies.model_copy(deep=True)
                     operation.dependencies = dependencies.model_copy(deep=True)

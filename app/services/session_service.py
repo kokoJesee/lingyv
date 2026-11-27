@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 from collections import deque
 from dataclasses import dataclass, field
 from uuid import UUID
@@ -9,6 +9,8 @@ from app.agent.errors import RuntimeFailure
 from app.schemas.events import RuntimeEvent
 from app.schemas.draft import Draft
 from app.schemas.context import ContextManifest, DraftReference, TurnDependencies
+from app.schemas.canvas import CanvasReference
+from app.schemas.memory import MemoryReference
 from app.schemas.session import Session, SessionSummary
 from app.schemas.workflow import StopReason, WorkflowSnapshot
 

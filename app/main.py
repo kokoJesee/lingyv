@@ -248,6 +248,9 @@ async def preview_context(session_id: UUID, request: SendMessageRequest):
             return prepare_support(record, session_service, request, get_settings())[2]
         if record.support_mode:
             raise RuntimeFailure("session_mode_conflict", "心理会话不可使用普通上下文预览。")
+        orchestrator = get_orchestrator()
+        selection = orchestrator.memory.select(request.content)
+        current_canvas = orchestrator.canvas.latest_confirmed(str(session_id))
         return build_context(
             record.session, list(record.drafts.values()), record.turn_sources,
             request.content, request.request_id, get_settings().runtime_max_context_chars,
