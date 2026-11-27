@@ -3,6 +3,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from typing import Literal
 from app.schemas.psychology import PsychologyResponse
+from app.schemas.understanding_service import UnderstandingView
 
 from app.schemas.session import SessionState
 from app.schemas.context import ContextManifest
@@ -20,7 +21,6 @@ class SendMessageRequest(BaseModel):
     content: str = Field(min_length=1)
     request_id: UUID = Field(default_factory=uuid4)
     correction_of: CorrectionTarget | None = None
-    replay_context_revision: int | None = Field(default=None, strict=True, ge=0)
 
     @model_validator(mode="after")
     def correction_size(self):
@@ -40,3 +40,4 @@ class SendMessageResponse(BaseModel):
     context_manifest: ContextManifest | None = None
     psychology: PsychologyResponse | None = None
     review_status: Literal["unreviewed"] | None = None
+    generated_understanding: UnderstandingView | None = None

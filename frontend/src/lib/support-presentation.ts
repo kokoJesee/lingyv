@@ -48,27 +48,22 @@ export function decodeHypotheses(text: string): HypothesisFields {
 export type ReflectionProjection = {
   understanding?: UnderstandingView | null;
   currentInput: string;
-  canvasQuotes?: Partial<Record<keyof HypothesisFields, string | null>> | null;
   reply: string;
   id?: string;
   createdAt?: string;
 };
 
 /** Adapt server/user data to the existing canvas UI without inferring psychology from prose. */
-export function projectReflection({ understanding, currentInput, canvasQuotes, reply, id, createdAt }: ReflectionProjection): Reflection | null {
+export function projectReflection({ understanding, currentInput, reply, id, createdAt }: ReflectionProjection): Reflection | null {
   const saved = understanding?.understanding;
   if (saved && !["proposed", "confirmed"].includes(saved.status)) return null;
   if (saved?.status === "confirmed" && saved.confirmed_revision !== saved.revision) return null;
   if (!saved && (!id || !createdAt)) throw new Error("新回应需要真实请求编号和显示时间。");
   const hypotheses: HypothesisFields = saved
-    ? decodeHypotheses(saved.interpretation)
+    ? saved.fields
+      ? checkedFields({ facts: saved.fields.facts, interpretation: saved.fields.interpretation, emotion: saved.fields.emotions, needs: saved.fields.needs })
+      : decodeHypotheses(saved.interpretation)
     : { facts: currentInput, interpretation: "", emotion: "", needs: "" };
-  if (!saved && canvasQuotes) {
-    for (const key of hypothesisKeys) {
-      const quote = canvasQuotes[key];
-      hypotheses[key] = typeof quote === "string" && currentInput.includes(quote) ? quote : "";
-    }
-  }
   return {
     id: saved?.understanding_id ?? id!,
     revision: saved?.revision ?? 0,

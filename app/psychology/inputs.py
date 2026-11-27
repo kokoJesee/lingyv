@@ -7,10 +7,10 @@ from uuid import UUID
 from app.agent.errors import RuntimeFailure
 from app.schemas.psychology import PsychologyRequest, SourceText, HistorySource, RecordSource
 from app.schemas.session import Message, SessionStatus
+from app.schemas.understanding import ReflectionFields
 from app.services.state_analysis import analyze_changes, AnalysisConfig
 from app.services.understanding_service import UnderstandingService
 from app.services.wearable_service import WearableService
-from app.wearables.lifesnaps import REPLAY_TREND_METRICS
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,8 @@ class PreparedPsychologyRequest:
     omitted_observations: int
     omitted_understandings: int
     fingerprint: str
+    memory_revision: int | None = None
+    memory_enabled: bool = True
 
 
 class PsychologyInputBuilder:
@@ -57,11 +59,7 @@ class PsychologyInputBuilder:
         snapshot = self.wearables.snapshot(session_id, 'model_context')
         self.wearables.validate_snapshot(session_id, snapshot)
         allowed = set().union(*(c.allowed_metrics for c in record.wearables.consents.values() if 'model_context' in c.scopes))
-        sample = record.wearables.sample
-        replay = sample is not None and sample.kind == 'replay'
-        metric_options = {'metric_ids': REPLAY_TREND_METRICS} if replay else {}
-        analysis = analyze_changes(snapshot, as_of=as_of, config=config,
-                                   authorized_metrics=allowed, **metric_options)
+        analysis = analyze_changes(snapshot, as_of=as_of, config=config, authorized_metrics=allowed)
         excluded = set(excluded_understanding_ids)
         understood = [u for u in self.understandings.current(session_id, scope='model_context')
                       if u.understanding_id not in excluded]
@@ -75,11 +73,8 @@ class PsychologyInputBuilder:
         records, groups, chosen = [], set(), []
         ordered = sorted(analysis.observations, key=lambda o: (o.metric_id not in priority_metrics, not o.inquiry_candidate))
         for observation in ordered:
-            if sample and not replay and not observation.inquiry_candidate:
-                continue
             if len(chosen) >= 6: break
-            # The six replay chart metrics fit the same observation budget.
-            if not replay and observation.evidence_group not in groups and len(groups) >= 3: continue
+            if observation.evidence_group not in groups and len(groups) >= 3: continue
             groups.add(observation.evidence_group)
             chosen.append(observation)
             identity = f'record_{len(records)+1:04}'
@@ -90,40 +85,55 @@ class PsychologyInputBuilder:
                 baseline=observation.baseline_median, recent=observation.recent_median,
                 delta=observation.delta, unit=observation.unit, evidence_group=observation.evidence_group,
                 method=observation.measurement_method, algorithm=observation.source_algorithm_version,
-                inquiry_candidate=observation.inquiry_candidate,
-                provider=observation.provider,
                 limitation='Observation only; cause unknown; correlated metrics are not independent evidence.')
             records.append(RecordSource(source_id=identity, evidence_type='device_observation', content=json.dumps(summary, ensure_ascii=False)))
             sources[identity] = dict(kind='analysis', analysis_id=analysis.analysis_id,
                 evidence_revision=analysis.evidence_revision, record_refs=[r.model_dump() for r in observation.record_refs])
-        if replay:
-            available_metrics = {
-                metric.metric_id for row in snapshot.records if row.record_type == 'daily'
-                for metric in row.metrics if metric.quality == 'valid' and metric.value is not None
-            }
-            for availability in analysis.metric_statuses:
-                if availability.status in ('ready', 'not_authorized') or availability.metric_id not in available_metrics:
-                    continue
-                # A visible series can have too few recent days for comparison.
-                # Pass its scope-filtered coverage, without inventing a value.
-                identity = f'record_{len(records)+1:04}'
-                summary = availability.model_dump(mode='json')
-                summary.update(metric=summary.pop('metric_id'), comparison_available=False)
-                records.append(RecordSource(source_id=identity, evidence_type='device_observation',
-                                            content=json.dumps(summary, ensure_ascii=False)))
-                sources[identity] = dict(kind='analysis', analysis_id=analysis.analysis_id,
-                                         evidence_revision=analysis.evidence_revision, record_refs=[])
         # An explicit deterministic cap; omitted count is visible to caller, never pretend completeness.
         for understanding in sorted(understood, key=lambda u: u.updated_at, reverse=True)[:4]:
             identity = f'record_{len(records)+1:04}'
             records.append(RecordSource(source_id=identity, evidence_type='confirmed_memory',
-                content='用户确认的当前解释（非临床事实，非长期记忆）：'+understanding.interpretation))
+                content='用户确认的当前理解（非临床事实，非长期记忆）：'+(
+                    understanding.fields.model_dump_json() if understanding.fields else understanding.interpretation)))
             sources[identity] = dict(kind='understanding', source_id=understanding.understanding_id, revision=understanding.revision)
+        memory_revision = None
+        memory_enabled = bool(getattr(record, 'recall_enabled', True))
+        loader = getattr(self.sessions, 'recall_loader', None)
+        if memory_enabled and callable(loader):
+            try:
+                memory_revision, cards = loader()
+                if type(memory_revision) is not int or memory_revision < 0 or not isinstance(cards, list) or len(cards) > 1000:
+                    raise ValueError('invalid recall snapshot')
+                selected_ids = set()
+                for card in cards:
+                    if not isinstance(card, dict) or card.get('remember_for_future') is not True:
+                        continue
+                    card_id, revision = card.get('card_id'), card.get('revision')
+                    if (not isinstance(card_id, str) or not card_id.strip() or len(card_id) > 256
+                            or type(revision) is not int or revision < 1 or card_id in selected_ids):
+                        raise ValueError('invalid recall identity')
+                    fields = ReflectionFields.model_validate(card.get('fields'))
+                    extras = {key: card.get(key, '') for key in ('keep_text', 'next_step')}
+                    if any(not isinstance(value, str) or len(value) > 2000 for value in extras.values()):
+                        raise ValueError('invalid recall text')
+                    title = card.get('title', fields.facts[:256])
+                    if not isinstance(title, str) or len(title) > 256:
+                        raise ValueError('invalid recall title')
+                    identity = f'record_{len(records)+1:04}'
+                    records.append(RecordSource(source_id=identity, evidence_type='confirmed_memory', content=(
+                        '用户明确允许在后续对话参考的经历卡；理解仍可纠正、非临床事实：'
+                        + json.dumps({'fields': fields.model_dump(), **extras}, ensure_ascii=False))))
+                    sources[identity] = dict(kind='experience_card', source_id=card_id, revision=revision, title=title)
+                    selected_ids.add(card_id)
+                    if len(selected_ids) == 3:
+                        break
+            except Exception:
+                raise RuntimeFailure('memory_unavailable', '已授权经历卡暂不可读取，未发送不完整的记忆上下文。', 503) from None
         request = PsychologyRequest(schema_version='0.1.0', session_id=session_id, request_id=request_id,
             session_revision=record.session.revision, current_message=SourceText(source_id='current_1', content=current_message),
             history=selected_history, records=records)
         return PreparedPsychologyRequest(request, sources, snapshot.revision, len(analysis.observations)-len(chosen),
-            max(0, len(understood)-4), hashlib.sha256(request.model_dump_json().encode()).hexdigest())
+            max(0, len(understood)-4), hashlib.sha256(request.model_dump_json().encode()).hexdigest(), memory_revision, memory_enabled)
 
     def validate_current(self, prepared: PreparedPsychologyRequest):
         """Use before/after evaluate; module 7 must also check under its commit lock."""
@@ -131,6 +141,12 @@ class PsychologyInputBuilder:
         if hashlib.sha256(request.model_dump_json().encode()).hexdigest() != prepared.fingerprint:
             raise RuntimeFailure('psychology_input_changed', '心理输入准备后被修改。')
         record = self.sessions.require(request.session_id)
+        if bool(getattr(record, 'recall_enabled', True)) != prepared.memory_enabled:
+            raise RuntimeFailure('stale_memory_input', '本轮后续参考选择已变化，结果不可提交。')
+        if prepared.memory_revision is not None:
+            current = getattr(self.sessions, 'recall_current', None)
+            if not callable(current) or current(prepared.memory_revision) is not True:
+                raise RuntimeFailure('stale_memory_input', '经历卡或后续参考授权已变化，本轮结果不可提交。')
         if (record.lifecycle_pending or record.session.status != SessionStatus.ACTIVE
                 or record.session.revision != request.session_revision
                 or record.wearables.revision != prepared.wearable_revision):

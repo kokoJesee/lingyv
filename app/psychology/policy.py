@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from app.agent.errors import RuntimeFailure
 from app.schemas.psychology import PsychologyRequest, PsychologyResult, Route
 
-POLICY_VERSION = 'psychology_policy.draft.v1'
+POLICY_VERSION = 'psychology_policy.reflection.v2'
 REVIEW_STATUS = 'unreviewed'
 
 
@@ -28,10 +28,14 @@ class PsychologyFailure(RuntimeFailure):
 
 
 def validate_policy(request: PsychologyRequest, result: PsychologyResult, *, previous_route: Route | None = None,
-                    unresolved: bool = False):
+                    unresolved: bool = False, require_understanding: bool = False):
     source_ids = {request.current_message.source_id, *(h.source_id for h in request.history), *(r.source_id for r in request.records)}
     if not set(result.evidence_refs).issubset(source_ids):
         raise PsychologyFailure('invalid_evidence_reference', '心理结果引用了未提供的来源。')
+    if require_understanding and result.route == 'routine_support' and result.understanding is None:
+        raise PsychologyFailure('understanding_required', '本轮未生成完整的待确认理解，未提交结果。')
+    if result.understanding is not None and request.current_message.source_id not in result.evidence_refs:
+        raise PsychologyFailure('invalid_understanding_source', '待确认理解必须引用本轮用户表达。')
     human_sources = {request.current_message.source_id}
     human_sources.update(h.source_id for h in request.history if h.role == 'user')
     human_sources.update(r.source_id for r in request.records if r.evidence_type == 'user_report')

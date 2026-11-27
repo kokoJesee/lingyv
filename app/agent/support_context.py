@@ -26,6 +26,11 @@ def dependencies_valid(record, deps, sessions, suppressed=()):
         draft = record.drafts.get(ref.draft_id)
         if draft is None or draft.status != DraftStatus.CONFIRMED or draft.confirmed_revision != ref.revision or draft.revision != ref.revision:
             return False
+    for ref in deps.generated_understanding_refs:
+        entry = record.understandings.entries.get(ref.source_id)
+        if (ref.kind != 'understanding' or ref.source_id in suppressed or entry is None
+                or entry.value.revision != ref.revision or entry.value.status not in ('proposed', 'confirmed')):
+            return False
     if deps.understanding_refs:
         valid = {(u.understanding_id, u.revision) for u in UnderstandingService(sessions).current(record.session.session_id, scope='model_context')}
         if any(ref.source_id in suppressed or (ref.source_id, ref.revision) not in valid for ref in deps.understanding_refs):
@@ -36,7 +41,14 @@ def dependencies_valid(record, deps, sessions, suppressed=()):
 def prune_cached_results(record, sessions):
     """Content is discarded lazily before any reuse; operation IDs remain tombstones."""
     for operation in record.operations.values():
-        if operation.result is not None and not dependencies_valid(record, operation.dependencies, sessions):
+        generated = (operation.result or {}).get('generated_understanding')
+        current_generated = True
+        if generated:
+            saved = generated['understanding']
+            entry = record.understandings.entries.get(saved['understanding_id'])
+            current_generated = bool(entry is not None and entry.value.revision == saved['revision']
+                                     and entry.value.status == saved['status'])
+        if operation.result is not None and (not current_generated or not dependencies_valid(record, operation.dependencies, sessions)):
             operation.result = None
             operation.error = ('source_withdrawn', '该回复依赖的来源已变更或撤回，不会重放或重新执行。', 409)
             operation.support_notice = None
@@ -93,13 +105,11 @@ def prepare_support(record, sessions, request, settings, *, as_of=None):
             if deps:
                 inherited.draft_refs.extend(deps.draft_refs)
                 inherited.understanding_refs.extend(deps.understanding_refs)
+                inherited.generated_understanding_refs.extend(deps.generated_understanding_refs)
                 if deps.wearable_revision is not None: inherited.wearable_revision = deps.wearable_revision
     builder = PsychologyInputBuilder(sessions)
-    sample = record.wearables.sample
-    analysis_at = as_of or (sample.as_of if sample else datetime.now(timezone.utc))
-    analysis_zone = sample.timezone if sample else settings.analysis_timezone
     prepared = builder.prepare_locked(record.session.session_id, request.request_id, current_message=request.content,
-        history=history, as_of=analysis_at, config=AnalysisConfig(timezone=analysis_zone),
+        history=history, as_of=as_of or datetime.now(timezone.utc), config=AnalysisConfig(timezone=settings.analysis_timezone),
         excluded_understanding_ids=suppressed)
     for source in prepared.source_manifest.values():
         if source['kind'] == 'analysis': inherited.wearable_revision = prepared.wearable_revision
@@ -116,16 +126,24 @@ def prepare_support(record, sessions, request, settings, *, as_of=None):
         prepared.source_manifest[identity] = dict(kind='draft', source_id=str(draft.draft_id), revision=draft.revision)
         inherited.draft_refs.append(DraftReference(draft_id=draft.draft_id, revision=draft.revision))
     inherited.understanding_refs = list({(r.source_id,r.revision):r for r in inherited.understanding_refs}.values())
+    inherited.generated_understanding_refs = list({(r.source_id,r.revision):r for r in inherited.generated_understanding_refs}.values())
     inherited.draft_refs = list({(r.draft_id,r.revision):r for r in inherited.draft_refs}.values())
     prepared = replace(prepared, fingerprint=hashlib.sha256(prepared.request.model_dump_json().encode()).hexdigest())
     sources = [ContextSource(kind='system_prompt', model_message_index=0, role='system'),
                ContextSource(kind='current_input', model_message_index=1, role='user', source_id='current_1')]
     sources.extend(ContextSource(kind='history_message', model_message_index=1, role=m.role, history_index=i,
                    source_id=f'history_{j+1:04}') for j,(i,m) in enumerate(zip(indices,history)))
-    sources.extend(ContextSource(kind='psychology_record', model_message_index=1, role='user', source_id=r.source_id,
-                                  evidence_type=r.evidence_type) for r in prepared.request.records)
+    for source in prepared.request.records:
+        metadata = prepared.source_manifest[source.source_id]
+        card = metadata['kind'] == 'experience_card'
+        sources.append(ContextSource(kind='psychology_record', model_message_index=1, role='user', source_id=source.source_id,
+            evidence_type=source.evidence_type,
+            experience_card_id=metadata['source_id'] if card else None,
+            experience_card_revision=metadata['revision'] if card else None,
+            experience_card_title=metadata.get('title') if card else None))
     manifest = ContextManifest(builder_version='psychology_context.v1', prompt_version=PROMPT_VERSION,
         session_id=record.session.session_id, session_revision=record.session.revision, request_id=request.request_id,
-        model_message_count=2, character_count=len(system_prompt())+len(prepared.request.model_dump_json()),
+        model_message_count=2, character_count=len(system_prompt(require_understanding=bool(
+            getattr(settings, 'psychology_require_understanding', False))))+len(prepared.request.model_dump_json()),
         sources=sources, excluded_history_indices=excluded, business_dependencies=inherited)
     return builder, prepared, manifest, inherited, correction

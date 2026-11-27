@@ -5,6 +5,7 @@ from uuid import UUID
 from pydantic import Field, StringConstraints, model_validator
 
 from app.schemas.wearable import ContractModel
+from app.schemas.understanding import ReflectionFields
 
 Text = Annotated[str, StringConstraints(min_length=1, pattern=r'\S')]
 SourceId = Annotated[str, StringConstraints(pattern=r'^[A-Za-z][A-Za-z0-9_-]{0,63}$')]
@@ -41,16 +42,6 @@ class PsychologyRequest(ContractModel):
         return self
 
 
-CanvasQuote = Annotated[Text, StringConstraints(max_length=320)]
-
-
-class CanvasQuotes(ContractModel):
-    facts: CanvasQuote | None = None
-    interpretation: CanvasQuote | None = None
-    emotion: CanvasQuote | None = None
-    needs: CanvasQuote | None = None
-
-
 class PsychologyResult(ContractModel):
     route: Route
     evidence_refs: list[SourceId] = Field(min_length=1)
@@ -59,7 +50,7 @@ class PsychologyResult(ContractModel):
     suggested_next_step: Text | None
     memory_update: None
     follow_up_offer: Text | None
-    canvas_quotes: CanvasQuotes | None = None
+    understanding: ReflectionFields | None = None
 
     @model_validator(mode='after')
     def distinct_references(self):

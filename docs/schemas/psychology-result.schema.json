@@ -1,70 +1,37 @@
 {
   "$defs": {
-    "CanvasQuotes": {
+    "ReflectionFields": {
       "additionalProperties": false,
+      "description": "Editable hypotheses, including the user's reported facts; never a diagnosis.",
       "properties": {
         "facts": {
-          "anyOf": [
-            {
-              "maxLength": 320,
-              "minLength": 1,
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Facts"
+          "maxLength": 1000,
+          "title": "Facts",
+          "type": "string"
         },
         "interpretation": {
-          "anyOf": [
-            {
-              "maxLength": 320,
-              "minLength": 1,
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Interpretation"
+          "maxLength": 1000,
+          "title": "Interpretation",
+          "type": "string"
         },
-        "emotion": {
-          "anyOf": [
-            {
-              "maxLength": 320,
-              "minLength": 1,
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Emotion"
+        "emotions": {
+          "maxLength": 1000,
+          "title": "Emotions",
+          "type": "string"
         },
         "needs": {
-          "anyOf": [
-            {
-              "maxLength": 320,
-              "minLength": 1,
-              "pattern": "\\S",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Needs"
+          "maxLength": 1000,
+          "title": "Needs",
+          "type": "string"
         }
       },
-      "title": "CanvasQuotes",
+      "required": [
+        "facts",
+        "interpretation",
+        "emotions",
+        "needs"
+      ],
+      "title": "ReflectionFields",
       "type": "object"
     }
   },
@@ -134,10 +101,10 @@
       ],
       "title": "Follow Up Offer"
     },
-    "canvas_quotes": {
+    "understanding": {
       "anyOf": [
         {
-          "$ref": "#/$defs/CanvasQuotes"
+          "$ref": "#/$defs/ReflectionFields"
         },
         {
           "type": "null"

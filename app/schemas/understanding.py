@@ -6,12 +6,30 @@ from pydantic import AwareDatetime, Field, StringConstraints, model_validator
 from app.schemas.wearable import ContractModel, EvidenceReference, Revision, Text
 
 
+ReflectionText = Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]
+
+
+class ReflectionFields(ContractModel):
+    """Editable hypotheses, including the user's reported facts; never a diagnosis."""
+    facts: ReflectionText
+    interpretation: ReflectionText
+    emotions: ReflectionText
+    needs: ReflectionText
+
+    @model_validator(mode='after')
+    def some_content(self):
+        if not any((self.facts, self.interpretation, self.emotions, self.needs)):
+            raise ValueError('at least one reflection field must contain text')
+        return self
+
+
 class Understanding(ContractModel):
     schema_version: Literal["understanding.v0.1"] = "understanding.v0.1"
     understanding_id: Text
     revision: Revision
     status: Literal["proposed", "confirmed", "rejected", "invalidated"]
     interpretation: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    fields: ReflectionFields | None = None
     origin: Literal["agent_hypothesis", "user_report"]
     evidence_refs: list[EvidenceReference] = Field(min_length=1, max_length=200)
     created_at: AwareDatetime

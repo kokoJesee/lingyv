@@ -11,8 +11,8 @@ from app.calls.scheduler import call_scope
 from app.agent.context import build_context
 from app.agent.events import emit
 from app.agent.support_context import prepare_support, commit_correction, prune_cached_results
+from app.agent.reflection import prepare_generated_understanding, commit_generated_understanding
 from app.psychology.adapter import PsychologyAdapter
-from app.psychology.demo import ScriptedSupportModel
 from app.psychology.policy import REVIEW_STATUS
 from app.schemas.context import TurnDependencies
 from app.agent.workflow import WorkflowEngine
@@ -24,6 +24,7 @@ from app.llm.structured import parse_structured_output, validate_reply
 from app.schemas.message import SendMessageRequest, SendMessageResponse
 from app.schemas.session import Message, Session, SessionState, SessionStatus
 from app.schemas.workflow import DemoDraft, StopReason, WorkflowPhase, WorkflowSnapshot
+from app.schemas.wearable import EvidenceReference
 from app.services.session_service import OperationRecord, SessionRecord, SessionService
 from app.services.memory_service import MemoryService
 from app.services.canvas_service import CanvasService
@@ -55,29 +56,11 @@ class AgentOrchestrator:
         record = self.sessions.require(session_id)
         support = self.settings.psychology_enabled
         fingerprint_content = request.content if not support else 'psychology.v1:' + json.dumps(
-            request.model_dump(mode='json', exclude={'request_id', 'replay_context_revision'}
-                if request.replay_context_revision is None else {'request_id'}),
-            ensure_ascii=False, sort_keys=True)
+            request.model_dump(mode='json', exclude={'request_id'}), ensure_ascii=False, sort_keys=True)
         fingerprint = hashlib.sha256(fingerprint_content.encode("utf-8")).hexdigest()
         async with record.lock:
             if record.lifecycle_pending:
                 raise RuntimeFailure("session_busy", "会话生命周期操作进行中。")
-            has_replay = REPLAY_PROVIDER in record.wearables.consents or any(
-                row.provider == REPLAY_PROVIDER for row in record.wearables.records.values()
-            )
-            if has_replay:
-                local_replay = support and self.settings.psychology_demo_mode and isinstance(model, ScriptedSupportModel)
-                sample = record.wearables.sample
-                live_replay = (
-                    self.settings.lifesnaps_replay_enabled and self.settings.lifesnaps_live_model_enabled
-                    and not self.settings.psychology_demo_mode and sample is not None and sample.kind == 'replay'
-                )
-                if not (local_replay or live_replay):
-                    raise RuntimeFailure('replay_local_only', 'LifeSnaps 回放旅程未启用模型接口。')
-                if live_replay and request.replay_context_revision != record.wearables.revision:
-                    raise RuntimeFailure('replay_context_changed', '请确认使用当前 LifeSnaps 样本的变化摘要后再发送。')
-            elif request.replay_context_revision is not None:
-                raise RuntimeFailure('replay_context_changed', '所选 LifeSnaps 样本已变化，请重新选样后发送。')
             if record.support_mode and not support:
                 raise RuntimeFailure("session_mode_conflict", "心理流程会话不能降级为普通聊天；请清空或新建会话。")
             if request.correction_of is not None and not support:
@@ -125,8 +108,7 @@ class AgentOrchestrator:
                 correction = None
                 psychology_response = None
                 dependencies = None
-                selection = None
-                current_canvas = None
+                generated = None
                 if support:
                     builder, prepared, manifest, dependencies, correction = prepare_support(
                         record, self.sessions, request, self.settings)
@@ -142,25 +124,16 @@ class AgentOrchestrator:
                     psychology_response = await record.active_task
                     builder.validate_current(prepared)
                     reply = psychology_response.result.reply
+                    generated = prepare_generated_understanding(record, self.sessions, prepared,
+                        psychology_response.result, dependencies, self.settings)
+                    if generated:
+                        dependencies.generated_understanding_refs.append(EvidenceReference(kind='understanding',
+                            source_id=generated.entry.value.understanding_id, revision=generated.entry.value.revision))
+                        manifest.business_dependencies = dependencies.model_copy(deep=True)
                 else:
-                    # 长期记忆与画布只在普通聊天链路注入；心理流程的接缝排到后面。
-                    selection = self.memory.select(request.content)
-                    current_canvas = (
-                        self.canvas.latest_confirmed(str(session_id))
-                        if self.settings.canvas_enabled else None
-                    )
                     bundle = build_context(
                         record.session, list(record.drafts.values()), record.turn_sources,
                         request.content, request.request_id, self.settings.runtime_max_context_chars,
-                        memories=selection.memories,
-                        turn_memory_sources=record.turn_memory_sources,
-                        valid_memory_refs=self.memory.active_references(),
-                        excluded_memory_ids=selection.excluded_memory_ids,
-                        canvas=current_canvas,
-                        turn_canvas_sources=record.turn_canvas_sources,
-                        valid_canvas_refs=(
-                            self.canvas.active_references() if self.settings.canvas_enabled else None
-                        ),
                     )
                     manifest = bundle.manifest
                     self.engine.advance(workflow, "model_call")
@@ -192,23 +165,14 @@ class AgentOrchestrator:
                     context_manifest=manifest.model_copy(deep=True),
                     psychology=psychology_response,
                     review_status=REVIEW_STATUS if support else None,
+                    generated_understanding=generated.view() if generated else None,
                 )
                 cached_result = response.model_dump(mode="json")
                 assistant_index = len(record.session.messages) + 1
                 commit_correction(record, correction)
+                commit_generated_understanding(record, generated)
                 record.session.messages.extend([user_message, assistant])
                 record.turn_sources[assistant_index] = dependencies.draft_refs if support else manifest.draft_references()
-                if selection is not None:
-                    references = selection.references()
-                    record.turn_memory_sources[assistant_index] = references
-                    if references:
-                        self.memory.touch(references)
-                else:
-                    record.turn_memory_sources[assistant_index] = []
-                record.turn_canvas_sources[assistant_index] = (
-                    [CanvasReference(canvas_id=current_canvas.canvas_id, revision=current_canvas.revision)]
-                    if current_canvas is not None else []
-                )
                 if support:
                     record.business_turn_sources[assistant_index] = dependencies.model_copy(deep=True)
                     operation.dependencies = dependencies.model_copy(deep=True)
@@ -262,6 +226,8 @@ class AgentOrchestrator:
                 "invalid_evidence_reference": StopReason.OUTPUT_INVALID,
                 "unsupported_safety_route": StopReason.OUTPUT_INVALID,
                 "route_transition_unreviewed": StopReason.OUTPUT_INVALID,
+                "understanding_required": StopReason.OUTPUT_INVALID,
+                "invalid_understanding_source": StopReason.OUTPUT_INVALID,
             }.get(error.code, StopReason.MODEL_ERROR)
             self.engine.fail(workflow, reason)
         operation.error = (error.code, error.message, error.status_code)

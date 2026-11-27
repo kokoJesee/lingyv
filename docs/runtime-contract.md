@@ -104,3 +104,7 @@ Runtime 0.4.0 新增显式保存、列表、恢复与按版本删除；启动和
 ## 持续前端流程（2026-11-05）
 
 Next 同源 `/api/support/*` 保留同一会话；`support-state` 提供当前 `active_request_id` 与 `run_id` 供显式取消，不以 fetch 断开代替后端取消。页面只采纳当前版本的读取与消息结果；撤回/纠正后迟到结果不覆盖当前画布或趋势。显式固定脚本模式由服务端配置，与真实模型模式清楚区分。见 [前端支持流程](frontend-support-integration.md)。
+
+## 产品账号边界与经历卡（2026-11-08）
+
+公开入口为 `app.product.main:create_app --factory`，不公开原工程入口。认证主体决定所属 SessionService 与卡片数据库分区；CSRF/Origin、对象版本和确认令牌共同约束写入。真实结构化理解、用户纠正与确认契约见 [四字段闭环](structured-reflection-loop.md)。理解不是自动记忆；K/R/N 后需要主动保存，未来参考与当轮发送分别授权。经历卡可撤回/删除，相关对话上下文同时清除；账号退出/删除先冻结旧服务并中止在途计算，再进行磁盘操作。并发幂等、迟到结果及跨用户隔离纳入产品回归。详见 [产品 API 与边界](product-loop.md)。

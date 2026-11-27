@@ -66,12 +66,12 @@ class ArchiveService:
                     business = {
                         'support_mode': record.support_mode, 'support_route': record.support_route,
                         'wearable_revision': record.wearables.revision,
-                        'wearable_sample': record.wearables.sample,
                         'records': list(record.wearables.records.values()),
                         'retired_ids': sorted(record.wearables.retired_ids),
                         'consent_versions': {c.consent_id: c.revision for c in record.wearables.consents.values()},
                         'reports': [vars(r) for r in record.understandings.reports.values()],
-                        'understandings': [{'value': e.value, 'wearable_revision': e.wearable_revision}
+                        'understandings': [{'value': e.value, 'wearable_revision': e.wearable_revision,
+                                            'evidence_scope': e.evidence_scope}
                                            for e in record.understandings.entries.values()],
                         'wearable_operations': {k: v.fingerprint for k, v in record.wearables.operations.items()},
                         'understanding_operations': {k: v.fingerprint for k, v in record.understandings.operations.items()},
@@ -136,7 +136,6 @@ class ArchiveService:
             record.support_mode = saved_business.support_mode or bool(session.messages)
             record.support_route = saved_business.support_route
             record.wearables.revision = saved_business.wearable_revision + 1
-            record.wearables.sample = saved_business.wearable_sample
             record.wearables.records = {r.record_id: r.model_copy(deep=True) for r in saved_business.records}
             record.wearables.retired_ids = set(saved_business.retired_ids)
             # Restoring saved data grants no local-analysis or model-context permission.
@@ -144,7 +143,7 @@ class ArchiveService:
             for entry in saved_business.understandings:
                 value = entry.value.model_copy(deep=True)
                 record.understandings.entries[value.understanding_id] = UnderstandingEntry(
-                    value, uuid4() if value.status == 'proposed' else None, entry.wearable_revision)
+                    value, uuid4() if value.status == 'proposed' else None, entry.wearable_revision, entry.evidence_scope)
             record.understandings.invalidate(wearable=True)
             for source, target in ((saved_business.wearable_operations, record.wearables.operations),
                                    (saved_business.understanding_operations, record.understandings.operations)):

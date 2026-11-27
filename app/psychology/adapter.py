@@ -40,7 +40,8 @@ class PsychologyAdapter:
             unresolved = previous_route in ('safety_support', 'urgent_real_world_help')
         if previous_route not in (None, 'routine_support', 'clarify_safety', 'safety_support', 'urgent_real_world_help') or type(unresolved) is not bool:
             raise ValueError('invalid server-owned route context')
-        prompt, payload = system_prompt(), request.model_dump_json()
+        require_understanding = bool(getattr(self.settings, 'psychology_require_understanding', False))
+        prompt, payload = system_prompt(require_understanding=require_understanding), request.model_dump_json()
         if len(prompt)+len(payload) > self.settings.runtime_max_context_chars:
             raise PsychologyFailure('context_limit_exceeded', '心理输入超过上下文字符预算。', 413)
         if ensure_current: ensure_current()
@@ -53,13 +54,8 @@ class PsychologyAdapter:
             if not isinstance(text, str) or len(text) > self.max_output_chars:
                 raise PsychologyFailure('output_validation_failed', '心理输出类型或长度无效。')
             result = parse_structured_output(text, PsychologyResult)
-            validate_policy(request, result, previous_route=previous_route, unresolved=unresolved)
-            if result.canvas_quotes is not None:
-                # Only forward verbatim excerpts of this turn's user message.
-                # An ungrounded suggestion must not become a prefilled field.
-                for field, quote in result.canvas_quotes:
-                    if quote is not None and quote not in request.current_message.content:
-                        setattr(result.canvas_quotes, field, None)
+            validate_policy(request, result, previous_route=previous_route, unresolved=unresolved,
+                            require_understanding=require_understanding)
             if ensure_current: ensure_current()
             return PsychologyResponse(schema_version=request.schema_version, session_id=request.session_id,
                 request_id=request.request_id, session_revision=request.session_revision, result=result)

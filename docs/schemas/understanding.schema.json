@@ -32,6 +32,40 @@
       ],
       "title": "EvidenceReference",
       "type": "object"
+    },
+    "ReflectionFields": {
+      "additionalProperties": false,
+      "description": "Editable hypotheses, including the user's reported facts; never a diagnosis.",
+      "properties": {
+        "facts": {
+          "maxLength": 1000,
+          "title": "Facts",
+          "type": "string"
+        },
+        "interpretation": {
+          "maxLength": 1000,
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "emotions": {
+          "maxLength": 1000,
+          "title": "Emotions",
+          "type": "string"
+        },
+        "needs": {
+          "maxLength": 1000,
+          "title": "Needs",
+          "type": "string"
+        }
+      },
+      "required": [
+        "facts",
+        "interpretation",
+        "emotions",
+        "needs"
+      ],
+      "title": "ReflectionFields",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -68,6 +102,17 @@
       "minLength": 1,
       "title": "Interpretation",
       "type": "string"
+    },
+    "fields": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReflectionFields"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "origin": {
       "enum": [

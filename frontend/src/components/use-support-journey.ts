@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createSupportClient, SupportError, type SupportClient } from "../lib/support-client";
-import type { ArchiveInfo, Scope, SendSupportMessage, StateAnalysis, SupportHealth, SupportNotice, SupportResponse, SupportState, UnderstandingView, WearableCatalog, WearableProvider, WearableTrends } from "../lib/support-types";
+import type { ArchiveInfo, Scope, SendSupportMessage, StateAnalysis, SupportHealth, SupportNotice, SupportResponse, SupportState, UnderstandingFields, UnderstandingView, WearableCatalog, WearableProvider, WearableTrends } from "../lib/support-types";
+import type { AccountSession } from "../lib/account-client";
+import { createProductClient, type CreateProductCard, type ProductCard } from "../lib/product-client";
 import { cancellableRun } from "./support-journey-state";
 
-const api = createSupportClient();
 const fallbackSupport: SupportNotice = {
   review_status: "unreviewed", message: "你可以随时联系信任的人，或查找所在地的现实支持。", actions: ["联系信任的人", "查找所在地现实支持"], automatic_contact: false,
 };
@@ -16,18 +17,17 @@ export async function readActiveSignals(
   client: Pick<SupportClient, "trends" | "analysis">,
   state: SupportState | null,
   at: string,
-  days: 7 | 14 | 21 | 30,
+  days: 7 | 14 | 30,
   timezone = state?.wearables.available_timezones?.[0] ?? "Asia/Shanghai",
 ) {
   if (!state || state.session.status !== "ACTIVE") return null;
   const id = state.session.session_id;
-  const analysisTimezone = state.wearables.sample?.timezone ?? timezone;
   const [trends, analysis] = await Promise.all([
     client.trends(id, { as_of: at, days, timezone }),
-    client.analysis(id, { as_of: at, scope: "local_analysis", timezone: analysisTimezone }),
+    client.analysis(id, { as_of: at, scope: "local_analysis", timezone }),
   ]);
   if (trends.session_id !== id || analysis.session_id !== id
-    || trends.timezone !== timezone || analysis.timezone !== analysisTimezone
+    || trends.timezone !== timezone || analysis.timezone !== timezone
     || trends.revision !== state.wearables.revision || analysis.evidence_revision !== state.wearables.revision) return null;
   return { trends, analysis };
 }
@@ -38,13 +38,14 @@ export async function commitUnderstandingVersion(
   sessionId: string,
   text: string,
   existing?: UnderstandingView,
+  fields?: UnderstandingFields,
 ): Promise<UnderstandingView> {
   const interpretation = text.trim();
   if (!interpretation || interpretation.length > 2000) throw new Error("理解文字需为 1–2000 个字符。");
   if (existing && !["proposed", "confirmed"].includes(existing.understanding.status)) throw new Error("旧理解已失效，请刷新后重新核对。");
   const report = await client.addReport(sessionId, { operation_id: uuid(), content: interpretation });
   const proposal = {
-    operation_id: uuid(), interpretation, origin: "user_report" as const,
+    operation_id: uuid(), interpretation, origin: "user_report" as const, ...(fields ? { fields } : {}),
     evidence_refs: [{ kind: "user_report", source_id: report.report_id, revision: report.revision }],
   };
   const current = existing
@@ -64,10 +65,18 @@ export async function commitUnderstandingVersion(
     || result.status !== "confirmed" || result.confirmed_revision !== result.revision || result.revision !== value.revision + 1) {
     throw new Error("未收到这份理解的有效确认结果，请刷新当前版本。");
   }
+  if (fields && (!result.fields || (Object.keys(fields) as (keyof UnderstandingFields)[]).some((key) => result.fields?.[key] !== fields[key]))) {
+    throw new Error("后端确认的四栏与本次提交不一致，请刷新当前版本。");
+  }
   return confirmed;
 }
 
-export function useSupportJourney(active: boolean) {
+export function useSupportJourney(active: boolean, account?: AccountSession) {
+  const accountRef = useRef(account);
+  accountRef.current = account;
+  const api = useMemo(() => createSupportClient("/api/support", { csrfToken: () => accountRef.current?.csrf_token }), []);
+  const product = useMemo(() => createProductClient(() => accountRef.current?.csrf_token), []);
+  const [cards, setCards] = useState<ProductCard[]>([]);
   const [health, setHealth] = useState<SupportHealth | null>(null);
   const [state, setState] = useState<SupportState | null>(null);
   const [catalog, setCatalog] = useState<WearableCatalog | null>(null);
@@ -83,13 +92,14 @@ export function useSupportJourney(active: boolean) {
   const [lastAttempt, setLastAttempt] = useState<SendSupportMessage | null>(null);
   const [failedAttempt, setFailedAttempt] = useState(false);
   const [asOf, setAsOf] = useState(() => new Date().toISOString());
-  const [range, updateRange] = useState<7 | 14 | 21 | 30>(14);
+  const [range, updateRange] = useState<7 | 14 | 30>(14);
   const [selectedTimezone, updateTimezone] = useState<string | null>(null);
   const availableTimezones = state?.wearables.available_timezones ?? [];
-  const timezone = selectedTimezone && availableTimezones.includes(selectedTimezone) ? selectedTimezone : availableTimezones[0] ?? state?.wearables.sample?.timezone ?? "Asia/Shanghai";
+  const timezone = selectedTimezone && availableTimezones.includes(selectedTimezone) ? selectedTimezone : availableTimezones[0] ?? "Asia/Shanghai";
   const businessEpoch = useRef(0);
   const stateReadTicket = useRef(0);
   const signalReadTicket = useRef(0);
+  const cardReadTicket = useRef(0);
   const sid = useRef<string | null>(null);
   const mounted = useRef(true);
   const running = useRef<{ id: string; controller: AbortController } | null>(null);
@@ -114,14 +124,23 @@ export function useSupportJourney(active: boolean) {
     stateRef.current = next;
     setState(next);
     return next;
-  }, []);
+  }, [api]);
+
+  const refreshCards = useCallback(async () => {
+    const owner = accountRef.current?.user?.id;
+    if (!owner) return;
+    const ticket = ++cardReadTicket.current;
+    const next = await product.list();
+    if (mounted.current && accountRef.current?.user?.id === owner && cardReadTicket.current === ticket) setCards(next);
+    return next;
+  }, [product]);
 
   const refreshSignals = useCallback(async (id = sid.current, at = asOf, days = range) => {
     if (!id || acting.current || stateRef.current?.session.session_id !== id || stateRef.current.session.status !== "ACTIVE") return;
     const ticket = ++signalReadTicket.current;
     const expectedRevision = stateRef.current?.wearables.revision;
     try {
-      const result = await readActiveSignals(api, stateRef.current, stateRef.current.wearables.sample?.as_of ?? at, days, timezone);
+      const result = await readActiveSignals(api, stateRef.current, at, days, timezone);
       if (result && mounted.current && sid.current === id && ticket === signalReadTicket.current
         && stateRef.current?.session.status === "ACTIVE" && expectedRevision === stateRef.current.wearables.revision) {
         setTrends(result.trends); setAnalysis(result.analysis);
@@ -132,7 +151,7 @@ export function useSupportJourney(active: boolean) {
       if (mounted.current && sid.current === id && ticket === signalReadTicket.current
         && stateRef.current?.session.status === "ACTIVE") throw issue;
     }
-  }, [asOf, range, timezone]);
+  }, [api, asOf, range, timezone]);
 
   const actionRun = useCallback(async <T,>(label: string, task: () => Promise<T>, invalidates = true): Promise<T | undefined> => {
     if (acting.current) return;
@@ -157,8 +176,9 @@ export function useSupportJourney(active: boolean) {
       if (mounted.current) { setHealth(h); setCatalog(c); }
     }).catch((issue) => { configured.current = false; fail(issue); });
     api.support().then((value) => { if (mounted.current) setSupport(value); }).catch(() => undefined);
-    api.listArchives().then((value) => { if (mounted.current) setArchives(value); }).catch(() => undefined);
-  }, [active, fail]);
+    if (!accountRef.current?.user) api.listArchives().then((value) => { if (mounted.current) setArchives(value); }).catch(() => undefined);
+    void refreshCards().catch(fail);
+  }, [active, api, refreshCards, fail]);
 
   useEffect(() => {
     if (!pending) return;
@@ -189,7 +209,7 @@ export function useSupportJourney(active: boolean) {
       const h = await api.health();
       if (!mounted.current) return;
       setHealth(h);
-      if (!h.runtime.psychology_enabled) throw new Error("后端尚未开启支持流程，请设置 PSYCHOLOGY_ENABLED=true 后重启服务。");
+      if (!h.runtime.psychology_enabled) throw new Error("暂时无法生成理解，请稍后重试，或主动切换到本地演示。");
       let previousMissing = false;
       if (sid.current) {
         try {
@@ -230,7 +250,7 @@ export function useSupportJourney(active: boolean) {
       const result = await api.sendMessage(id, body, controller.signal);
       if (sid.current !== id || running.current?.controller !== controller || !mounted.current) return;
       if (epoch !== businessEpoch.current || result.revision < (stateRef.current?.session.revision ?? 0)) { await refresh(id); return; }
-      if (!result.psychology) throw new Error("本次没有返回结构化支持结果，请确认后端已启用心理流程。页面没有生成替代结果。");
+      if (!result.psychology) throw new Error("本次没有完成理解，请稍后重试，或主动切换到本地演示。");
       setResponse(result);
       // A validated response is a completed operation even if the following read fails.
       await refresh(id).catch(fail);
@@ -282,64 +302,16 @@ export function useSupportJourney(active: boolean) {
   });
 
   const simulate = (scenario: string) => actionRun("导入模拟记录", async () => {
-    const latest = stateRef.current;
-    const startFresh = latest?.session.status !== "ACTIVE"
-      || latest.wearables.providers.some(({ provider }) => provider === "lifesnaps_v4_replay");
-    const id = startFresh ? (await api.createSession()).session_id : latest.session.session_id;
+    const id = sid.current, latest = stateRef.current; if (!id || !latest) return;
     const at = new Date().toISOString();
-    const replacing = !startFresh && latest.wearables.providers.some((provider) => provider.is_simulated);
-    try {
-      await api.simulate(id, {
-        operation_id: uuid(), expected_revision: startFresh ? 0 : latest.wearables.revision,
-        as_of: at, scenario_id: scenario, seed: 42, days: 21, replace_existing: true,
-      });
-    } catch (issue) {
-      if (startFresh) await api.end(id).catch(() => undefined);
-      throw issue;
-    }
-    if (!mounted.current) return;
-    sid.current = id;
-    setLastAttempt(null); setFailedAttempt(false);
+    const replacing = latest.wearables.record_count > 0;
+    await api.simulate(id, { operation_id: uuid(), expected_revision: latest.wearables.revision, as_of: at, scenario_id: scenario, seed: 42, days: 21, replace_existing: replacing });
     setResponse(null); setTrends(null); setAnalysis(null); updateTimezone(null);
     setAsOf(at); await refresh(id).catch(fail);
     setNotice(replacing
       ? "已切换模拟样本，对话仍保留。保留原有本机展示选择；用于支持对话的设备授权已撤回，请按需重新选择。"
       : "已导入 21 天虚构设备记录。请允许本机展示以查看读数；用于支持对话需另行选择。");
     return true;
-  });
-
-  const replay = (caseId: string) => actionRun("载入 LifeSnaps 回放", async () => {
-    if (running.current || !health?.runtime.lifesnaps_replay_enabled) return;
-    const at = new Date().toISOString();
-    const session = await api.createSession();
-    const id = session.session_id;
-    let next: SupportState;
-    try {
-      const imported = await api.replay(id, { operation_id: uuid(), expected_revision: 0, as_of: at, case_id: caseId });
-      const loaded = await api.getSupportState(id);
-      const source = loaded.wearables.providers.find(({ provider }) => provider === "lifesnaps_v4_replay");
-      if (loaded.wearables.sample?.sample_id !== caseId || !source?.available_metrics.length) {
-        throw new Error("未能载入所选 LifeSnaps 样本，请重试。");
-      }
-      // Selecting a curated sample makes its summary available to the session.
-      // A live model turn also needs confirmation for the current data revision.
-      await api.setConsent(id, {
-        operation_id: uuid(), expected_revision: imported.revision,
-        provider: source.provider, allowed_metrics: source.available_metrics,
-        scopes: ["local_analysis", "model_context"],
-      });
-      next = await api.getSupportState(id);
-    } catch (issue) {
-      await api.end(id).catch(() => undefined);
-      throw issue;
-    }
-    if (!mounted.current) return;
-    sid.current = id;
-    stateRef.current = next;
-    setState(next);
-    updateRange(21);
-    setLastAttempt(null); setFailedAttempt(false); setResponse(null);
-    setTrends(null); setAnalysis(null); updateTimezone(null); setAsOf(at);
   });
 
   const consent = (provider: WearableProvider, metrics: string[], scopes: Scope[]) => actionRun("更新设备用途", async () => {
@@ -376,10 +348,10 @@ export function useSupportJourney(active: boolean) {
     setNotice(decision === "confirm" ? "已确认当前版本。拾光将在后续对话中采用这份理解。" : "这份理解已拒绝，将不再用于后续支持。");
   });
 
-  const commitUnderstanding = (text: string, existing?: UnderstandingView) => actionRun("确认当前理解", async () => {
+  const commitUnderstanding = (text: string, existing?: UnderstandingView, fields?: UnderstandingFields) => actionRun("确认当前理解", async () => {
     const id = sid.current;
     if (!id) throw new Error("请先开始一次对话，再确认理解。");
-    const confirmed = await commitUnderstandingVersion(api, id, text, existing);
+    const confirmed = await commitUnderstandingVersion(api, id, text, existing, fields);
     setResponse(null);
     await refresh(id).catch(fail);
     setNotice("已确认当前四栏内容。后续支持将采用这个版本。");
@@ -387,6 +359,7 @@ export function useSupportJourney(active: boolean) {
   });
 
   const save = () => actionRun("保存旅程", async () => {
+    if (accountRef.current?.user) throw new Error("账号支持请主动保存经历卡。");
     const id = sid.current; if (!id) return;
     const latest = await refresh(id); if (!latest) return;
     const currentArchives = await api.listArchives();
@@ -396,6 +369,7 @@ export function useSupportJourney(active: boolean) {
   });
 
   const load = (archive: ArchiveInfo) => actionRun("打开存档", async () => {
+    if (accountRef.current?.user) throw new Error("账号支持不使用本机工程存档。");
     if (running.current) throw new Error("请先停止当前生成，再打开另一段旅程。");
     if (sid.current && sid.current !== archive.archive_id && stateRef.current?.session.status === "ACTIVE") throw new Error("请先结束当前旅程，再打开另一份存档。");
     let restored = true;
@@ -410,31 +384,57 @@ export function useSupportJourney(active: boolean) {
   });
 
   const removeArchive = (archive: ArchiveInfo) => actionRun("删除磁盘存档", async () => {
+    if (accountRef.current?.user) throw new Error("账号支持不使用本机工程存档。");
     await api.deleteArchive(archive.archive_id, archive.archive_version);
     setArchives(await api.listArchives()); setNotice("磁盘存档已删除。已打开的内存旅程仍保留，可单独清空。");
   });
 
   const refreshAll = () => actionRun("刷新状态", async () => {
-    const [h, c, a] = await Promise.all([api.health(), api.catalog(), api.listArchives()]);
-    setHealth(h); setCatalog(c); setArchives(a); await refresh(); await refreshSignals();
+    const [h, c, a] = await Promise.all([api.health(), api.catalog(), accountRef.current?.user ? Promise.resolve([]) : api.listArchives()]);
+    setHealth(h); setCatalog(c); setArchives(a); await refresh(); await refreshSignals(); await refreshCards();
   }, false);
 
-  return { health, state, catalog, support, response, trends, analysis, archives, pending, action, error, notice, lastAttempt, failedAttempt, asOf, range, timezone,
-    setTimezone: (value: string) => {
-      if (value === timezone || !stateRef.current?.wearables.available_timezones?.includes(value)) return;
-      ++signalReadTicket.current;
-      setTrends(null);
-      setAnalysis(null);
-      updateTimezone(value);
-    },
-    setRange: (days: 7 | 14 | 21 | 30) => {
-      if (days === range) return;
-      ++signalReadTicket.current;
-      setTrends(null);
-      updateRange(days);
-    },
-    start, ensureSession, refreshAll, send, stop, clear, end, simulate, replay, consent, propose, edit, decide, commitUnderstanding, save, load, removeArchive,
-    retry: (same: boolean) => lastAttempt ? send(same ? lastAttempt : { ...lastAttempt, request_id: uuid() }) : Promise.resolve<SupportResponse | undefined>(undefined),
+  const saveCard = (body: CreateProductCard) => actionRun("保存经历卡", async () => {
+    const owner = accountRef.current?.user?.id;
+    if (!owner) throw new SupportError("authentication_required", 401);
+    ++cardReadTicket.current;
+    const saved = await product.create(body);
+    if (!mounted.current || accountRef.current?.user?.id !== owner) return;
+    setCards((current) => [saved, ...current.filter((card) => card.card_id !== saved.card_id)]);
+    setNotice("经历卡已保存到你的账号。");
+    return saved;
+  }, false);
+
+  const setCardMemory = (card: ProductCard, remember: boolean) => actionRun("更新卡片记忆选择", async () => {
+    const owner = accountRef.current?.user?.id;
+    if (!owner) throw new SupportError("authentication_required", 401);
+    ++cardReadTicket.current;
+    const saved = await product.remember(card, remember);
+    if (!mounted.current || accountRef.current?.user?.id !== owner) return;
+    setCards((current) => current.map((entry) => entry.card_id === saved.card_id ? saved : entry));
+    running.current?.controller.abort(); running.current = null; setPending(false); setResponse(null); setLastAttempt(null); setFailedAttempt(false);
+    stateRef.current = null; setState(null); setTrends(null); setAnalysis(null);
+    await refresh().catch(fail);
+    setNotice(remember ? "记忆选择已更新。当前对话已重置，请开启下一次对话。" : "已撤回这张卡片的未来使用，并重置当前对话，请开启下一次对话。");
+  });
+
+  const removeCard = (card: ProductCard) => actionRun("删除经历卡", async () => {
+    const owner = accountRef.current?.user?.id;
+    if (!owner) throw new SupportError("authentication_required", 401);
+    ++cardReadTicket.current;
+    await product.remove(card);
+    if (!mounted.current || accountRef.current?.user?.id !== owner) return;
+    setCards((current) => current.filter((entry) => entry.card_id !== card.card_id));
+    running.current?.controller.abort(); running.current = null; setPending(false); setResponse(null); setLastAttempt(null); setFailedAttempt(false);
+    stateRef.current = null; setState(null); setTrends(null); setAnalysis(null);
+    await refresh().catch(fail);
+    setNotice("经历卡已删除。当前对话已重置，请开启下一次对话。");
+  });
+
+  return { health, state, catalog, support, response, trends, analysis, archives, cards, pending, action, error, notice, lastAttempt, failedAttempt, asOf, range, timezone,
+    setTimezone: (value: string) => { if (!stateRef.current?.wearables.available_timezones?.includes(value)) return; ++signalReadTicket.current; setTrends(null); setAnalysis(null); updateTimezone(value); },
+    setRange: (days: 7 | 14 | 30) => { ++signalReadTicket.current; setTrends(null); updateRange(days); }, start, ensureSession, refreshAll, send, stop, clear, end, simulate, consent, propose, edit, decide, commitUnderstanding, save, load, removeArchive, refreshCards, saveCard, setCardMemory, removeCard,
+    retry: (same: boolean, useMemories?: boolean) => lastAttempt ? send(same ? lastAttempt : { ...lastAttempt, request_id: uuid(), use_memories: useMemories ?? lastAttempt.use_memories }) : Promise.resolve<SupportResponse | undefined>(undefined),
   };
 }
 export type JourneyController = ReturnType<typeof useSupportJourney>;

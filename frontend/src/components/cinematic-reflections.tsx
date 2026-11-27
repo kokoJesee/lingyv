@@ -6,8 +6,6 @@ import { useRef, useState, type CSSProperties } from "react";
 import { hypothesisKeys, hypothesisLabels, reflectionStatusLabels, supportChoices, type ExperienceCard, type HypothesisKey, type Reflection, type SupportChoice } from "../lib/agent";
 import { WorldMedia } from "./world-media";
 import { CinematicArchiveControls } from "./cinematic-archive-controls";
-import { ExperienceConstellation } from "./experience-constellation";
-import { exampleExperienceCards } from "./experience-examples";
 import type { JourneyController } from "./use-support-journey";
 import "./cinematic-reflections.css";
 
@@ -97,7 +95,7 @@ export function CinematicCanvas({ draft, onOpenAgent }: { draft: Reflection | nu
                   <p tabIndex={draft ? 0 : undefined} aria-label={draft ? `${hypothesisLabels[active]}理解内容` : undefined}>{draft ? draft.hypotheses[active] || "你选择了留白。" : layer.hint}</p>
                 </div>
               </div>
-              <button type="button" className="cr-button cr-canvas-button" onClick={onOpenAgent}>{draft ? "去对话确认或修正" : "和拾光聊聊"}<ArrowUpRight size={17} /></button>
+              <button type="button" className="cr-button cr-canvas-button" onClick={onOpenAgent}>{draft ? "去对话确认或修正" : "和旅伴聊聊"}<ArrowUpRight size={17} /></button>
             </article>
             <p className="cr-canvas-note">理解可以改变，也可以留白。这不是诊断。</p>
           </div>
@@ -107,7 +105,7 @@ export function CinematicCanvas({ draft, onOpenAgent }: { draft: Reflection | nu
   );
 }
 
-export function CinematicArchive({ cards, onOpenAgent, journey }: { cards: readonly ExperienceCard[]; onOpenAgent: () => void; journey?: JourneyController }) {
+export function CinematicArchive({ cards, onOpenAgent, journey, persisted = false }: { cards: readonly ExperienceCard[]; onOpenAgent: () => void; journey?: JourneyController; persisted?: boolean }) {
   const [filter, setFilter] = useState<"all" | SupportChoice>("all");
   const cardHeading = useRef<HTMLHeadingElement>(null);
   const showingExamples = cards.length === 0;
@@ -133,7 +131,7 @@ export function CinematicArchive({ cards, onOpenAgent, journey }: { cards: reado
           <p className="cr-description cr-enter cr-delay-copy">把想带走的理解存成一张经历卡。再回头时，你可以看见当时如何照顾自己、为自己选了哪一步。</p>
           <div className="cr-archive-actions cr-enter cr-delay-actions">
             <button type="button" className="cr-button cr-glass cr-archive-primary" onClick={() => showCards()}>查看我的经历卡<ArrowDown size={17} /></button>
-            <button type="button" className="cr-button cr-archive-secondary" onClick={onOpenAgent}>和拾光开启一段对话<ArrowUpRight size={17} /></button>
+            <button type="button" className="cr-button cr-archive-secondary" onClick={onOpenAgent}>和旅伴开启一段对话<ArrowUpRight size={17} /></button>
           </div>
         </div>
         <nav className="cr-archive-beacons cr-enter cr-delay-actions" aria-label="按经历选择浏览卡片">
@@ -155,12 +153,35 @@ export function CinematicArchive({ cards, onOpenAgent, journey }: { cards: reado
             ))}
           </div>
         </header>
-        <p className="cr-feed-note" aria-live="polite">
-          {showingExamples
-            ? `${visibleCards.length} 张虚构示例卡 · 保存你自己的经历后，这里会显示你的记录。`
-            : `${visibleCards.length} 张经历卡 · 仅在当前页面暂存，刷新后清空。${journey ? "本机旅程存档需在下方单独保存。" : ""}`}
-        </p>
-        <ExperienceConstellation cards={visibleCards} filter={filter} onFilterChange={setFilter} showingExamples={showingExamples} />
+        <p className="cr-feed-note" aria-live="polite">{visibleCards.length} 张经历卡 · {persisted ? "已保存到你的账号。" : "仅在当前页面暂存，刷新后清空。"}{journey ? "本机旅程存档需在下方单独保存。" : ""}</p>
+        {visibleCards.length ? (
+          <div className="cr-archive-cards" key={filter}>
+            {visibleCards.map((card) => {
+              const CardIcon = archiveIcons[card.choice];
+              return (
+                <details key={card.id} className="cr-glass cr-experience">
+                  <summary>
+                    <span className="cr-card-icon"><CardIcon size={19} /></span>
+                    <span className="cr-card-title"><strong>{card.title}</strong><small>{archiveDate.format(new Date(card.createdAt))} · {supportChoices[card.choice].label} · {reflectionStatus[card.reflectionStatus]}</small></span>
+                    <ChevronDown size={19} className="cr-card-chevron" />
+                  </summary>
+                  <div className="cr-card-details">
+                    <span className="cr-card-provenance">{card.source === "fastapi" ? "对话记录 · 用户确认。" : "演示来源。"}这张经历卡保留了你确认或修正的内容，以及当时的支持选择。</span>
+                    <p>{card.action}</p>
+                    <dl>{hypothesisKeys.map((key) => <div key={key}><dt>{hypothesisLabels[key]}</dt><dd>{card.hypotheses[key] || "留白"}</dd></div>)}</dl>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="cr-glass cr-empty-cards">
+            <Sparkles size={25} />
+            <h3>{cards.length ? "这个筛选下暂时没有卡片" : "第一束光，等你留下"}</h3>
+            <p>{cards.length ? "可以查看其他卡片，或回到对话留下一张新的经历卡。" : "和拾光说说近况，确认你自己的理解，选择留下、放下或向前，再保存这段经历。"}</p>
+            <button type="button" className="cr-button cr-glass" onClick={cards.length ? () => setFilter("all") : onOpenAgent}>{cards.length ? "查看全部" : "前往旅伴对话"}<ArrowUpRight size={16} /></button>
+          </div>
+        )}
         {journey && <CinematicArchiveControls journey={journey} />}
       </div>
     </section>

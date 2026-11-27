@@ -7,7 +7,6 @@ from app.schemas.wearable import (
     EvidenceReference,
 )
 from app.schemas.understanding import Understanding
-from app.schemas.wearable_service import SelectedDemoSample
 from app.schemas.psychology import Route
 from app.schemas.context import TurnDependencies
 
@@ -25,6 +24,7 @@ class SavedReport(ContractModel):
 class SavedUnderstanding(ContractModel):
     value: Understanding
     wearable_revision: int | None = Field(default=None, strict=True, ge=0)
+    evidence_scope: Literal['local_analysis', 'model_context'] = 'local_analysis'
 
 
 class SavedTurnDependencies(TurnDependencies):
@@ -37,7 +37,6 @@ class SavedBusinessState(ContractModel):
     support_route: Route | None
     wearable_revision: int = Field(strict=True, ge=0)
     records: list[Record] = Field(max_length=2000)
-    wearable_sample: SelectedDemoSample | None = None
     retired_ids: list[str] = Field(max_length=10000)
     # Historical version metadata, not permissions to read devices after restore.
     consent_versions: dict[UUID, PositiveRevision]
@@ -59,7 +58,7 @@ class SavedBusinessState(ContractModel):
     def consistent(self):
         if self.support_route is not None and not self.support_mode:
             raise ValueError('route without support mode')
-        if not self.support_mode and any(d.wearable_revision is not None or d.understanding_refs
+        if not self.support_mode and any(d.wearable_revision is not None or d.understanding_refs or d.generated_understanding_refs
                                          for d in self.turn_sources.values()):
             raise ValueError('business history cannot downgrade to ordinary chat')
         records = {r.record_id: r for r in self.records}
@@ -115,4 +114,7 @@ class SavedBusinessState(ContractModel):
             for ref in deps.understanding_refs:
                 if ref.kind != 'understanding' or ref.source_id not in entries or ref.revision > entries[ref.source_id].value.revision:
                     raise ValueError('invalid historical understanding dependency')
+            for ref in deps.generated_understanding_refs:
+                if ref.kind != 'understanding' or ref.source_id not in entries or ref.revision > entries[ref.source_id].value.revision:
+                    raise ValueError('invalid historical generated understanding dependency')
         return self

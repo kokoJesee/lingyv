@@ -16,6 +16,7 @@ const draftReference: Projection = scalars("draft_id", "revision");
 const understanding: Projection = {
   ...scalars("schema_version", "understanding_id", "revision", "status", "interpretation", "origin", "created_at", "updated_at", "confirmed_revision", "confirmed_at", "invalidation_reason"),
   evidence_refs: [reference],
+  fields: scalars("facts", "interpretation", "emotions", "needs"),
 };
 const understandingView: Projection = { understanding, confirmation_token: true };
 const notice: Projection = { ...scalars("review_status", "message", "automatic_contact"), actions: [true] };
@@ -23,13 +24,13 @@ const provider: Projection = { ...scalars("provider", "record_count", "is_simula
 const health: Projection = {
   status: true, service: true,
   llm: scalars("provider", "model", "key_configured"),
-  runtime: scalars("storage", "prompt_version", "psychology_enabled", "psychology_demo_mode", "lifesnaps_replay_enabled", "psychology_review_status", "max_steps", "max_context_chars"),
+  runtime: scalars("storage", "prompt_version", "psychology_enabled", "psychology_demo_mode", "psychology_review_status", "max_steps", "max_context_chars"),
 };
 const psychology: Projection = {
   ...scalars("schema_version", "session_id", "request_id", "session_revision"),
   result: {
     ...scalars("route", "reply", "suggested_next_step", "memory_update", "follow_up_offer"),
-    evidence_refs: [true], uncertainties: [true], canvas_quotes: scalars("facts", "interpretation", "emotion", "needs"),
+    evidence_refs: [true], uncertainties: [true],
   },
 };
 const contextManifest: Projection = {
@@ -41,10 +42,12 @@ const contextManifest: Projection = {
 const message: Projection = {
   ...scalars("session_id", "state", "reply", "request_id", "run_id", "revision", "review_status"), workflow,
   psychology, context_manifest: contextManifest,
+  generated_understanding: understandingView,
+  memory_refs: [scalars("card_id", "revision", "title")],
 };
 const state: Projection = {
   session, ...scalars("active_request_id", "support_mode", "support_route", "review_status"), understandings: [understandingView],
-  wearables: { revision: true, record_count: true, providers: [provider], available_timezones: [true], sample: scalars("sample_id", "kind", "as_of", "timezone", "start_date", "end_date") },
+  wearables: { revision: true, record_count: true, providers: [provider], available_timezones: [true] },
 };
 const catalog: Projection = {
   metrics: [scalars("metric_id", "unit", "value_type", "usage", "required_method")],
@@ -81,24 +84,23 @@ const definitions: Route[] = [
   { expression: /^\/sessions$/, methods: ["POST"], output: session, bodyKeys: [] },
   { expression: new RegExp(`^${sessionPrefix}$`), methods: ["GET"], output: session },
   { expression: new RegExp(`^${sessionPrefix}/support-state$`), methods: ["GET"], output: state },
-  { expression: new RegExp(`^${sessionPrefix}/messages$`), methods: ["POST"], output: message, bodyKeys: ["content", "request_id", "correction_of", "replay_context_revision"] },
+  { expression: new RegExp(`^${sessionPrefix}/messages$`), methods: ["POST"], output: message, bodyKeys: ["content", "request_id", "correction_of", "model_consent", "use_memories"] },
   { expression: new RegExp(`^${sessionPrefix}/messages$`), methods: ["DELETE"], output: session },
   { expression: new RegExp(`^${sessionPrefix}/end$`), methods: ["POST"], output: session, bodyKeys: [] },
   { expression: new RegExp(`^${sessionPrefix}/workflow/cancel$`), methods: ["POST"], output: session, bodyKeys: ["run_id"] },
   { expression: new RegExp(`^${sessionPrefix}/wearables/import$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision", "batch"], maxBody: maxImportBody },
   { expression: new RegExp(`^${sessionPrefix}/wearables/simulate$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision", "as_of", "scenario_id", "seed", "days", "timezone", "replace_existing"] },
-  { expression: new RegExp(`^${sessionPrefix}/wearables/replay$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision", "as_of", "case_id"] },
   { expression: new RegExp(`^${sessionPrefix}/wearables/consent$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision", "provider", "allowed_metrics", "scopes"] },
   { expression: new RegExp(`^${sessionPrefix}/wearables/delete$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision", "record_id"] },
   { expression: new RegExp(`^${sessionPrefix}/wearables/trends$`), methods: ["GET"], output: trends, query: ["as_of", "days", "timezone"] },
   { expression: new RegExp(`^${sessionPrefix}/analysis$`), methods: ["POST"], output: analysis, bodyKeys: ["as_of", "timezone", "scope"] },
   { expression: new RegExp(`^${sessionPrefix}/reports$`), methods: ["POST"], output: scalars("report_id", "content", "revision"), bodyKeys: ["operation_id", "content"] },
   { expression: new RegExp(`^${sessionPrefix}/reports/${objectId}/delete$`), methods: ["POST"], output: receipt, bodyKeys: ["operation_id", "expected_revision"] },
-  { expression: new RegExp(`^${sessionPrefix}/understandings$`), methods: ["POST"], output: understandingView, bodyKeys: ["operation_id", "interpretation", "origin", "evidence_refs"] },
+  { expression: new RegExp(`^${sessionPrefix}/understandings$`), methods: ["POST"], output: understandingView, bodyKeys: ["operation_id", "interpretation", "fields", "origin", "evidence_refs"] },
   { expression: new RegExp(`^${sessionPrefix}/understandings$`), methods: ["GET"], output: [understanding], query: ["scope"] },
   { expression: new RegExp(`^${sessionPrefix}/understandings/control$`), methods: ["GET"], output: [understandingView] },
   { expression: new RegExp(`^${understandingPrefix}$`), methods: ["GET"], output: understandingView },
-  { expression: new RegExp(`^${understandingPrefix}$`), methods: ["PUT"], output: understandingView, bodyKeys: ["operation_id", "expected_revision", "interpretation", "origin", "evidence_refs"] },
+  { expression: new RegExp(`^${understandingPrefix}$`), methods: ["PUT"], output: understandingView, bodyKeys: ["operation_id", "expected_revision", "interpretation", "fields", "origin", "evidence_refs"] },
   { expression: new RegExp(`^${understandingPrefix}/confirm$`), methods: ["POST"], output: understandingView, bodyKeys: ["operation_id", "expected_revision", "confirmation_token"] },
   { expression: new RegExp(`^${understandingPrefix}/reject$`), methods: ["POST"], output: understandingView, bodyKeys: ["operation_id", "expected_revision"] },
   { expression: new RegExp(`^${sessionPrefix}/archive$`), methods: ["POST"], output: archive, bodyKeys: ["expected_revision", "expected_archive_version", "save_business_data"] },
@@ -112,7 +114,7 @@ request_limit_exceeded request_cleared request_restored source_withdrawn run_can
 stale_revision stale_record_revision stale_wearable_snapshot stale_understanding_revision understanding_not_found
 understanding_not_confirmable understanding_not_editable understanding_source_invalid stale_confirmation
 invalid_confirmation confirmation_conflict invalid_evidence_reference source_changed source_not_found
-invalid_scope record_deleted record_identity_conflict wearable_too_large wearable_storage_limit replay_unavailable replay_local_only replay_requires_empty_session replay_context_changed
+invalid_scope record_deleted record_identity_conflict wearable_too_large wearable_storage_limit
 model_not_configured model_unavailable model_timeout model_http_error model_empty_response model_invalid_response
 model_output_invalid output_validation_failed context_limit_exceeded step_limit_exceeded
 unsupported_safety_route route_transition_unreviewed workflow_not_running workflow_run_mismatch

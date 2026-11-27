@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 
 from pydantic import Field, StringConstraints, model_validator
 
-from app.schemas.understanding import Understanding
+from app.schemas.understanding import ReflectionFields, Understanding
 from app.schemas.wearable import ContractModel, EvidenceReference, Revision
 
 InterpretationText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
@@ -20,6 +20,7 @@ class AddUserReport(UnderstandingOperation):
 
 class ProposeUnderstanding(UnderstandingOperation):
     interpretation: InterpretationText
+    fields: ReflectionFields | None = None
     origin: Literal['agent_hypothesis', 'user_report']
     evidence_refs: list[EvidenceReference] = Field(min_length=1, max_length=200)
 

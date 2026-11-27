@@ -65,15 +65,3 @@ test("saved projections preserve server identity and confirmation, and reject in
   saved.understanding.confirmed_revision = 3;
   assert.equal(projectReflection({ understanding: saved, currentInput: "", reply: "" }), null);
 });
-
-test("canvas prefills explicitly quoted feelings and leaves unsupported fields empty", () => {
-  const result = projectReflection({
-    currentInput: "最近比较焦虑。",
-    canvasQuotes: { facts: null, emotion: "最近比较焦虑", needs: "需要多睡觉" },
-    reply: "愿意多说一点吗？",
-    id: "request_2",
-    createdAt: "2026-11-05T00:00:00Z",
-  });
-  assert.deepEqual(result?.hypotheses, { facts: "", interpretation: "", emotion: "最近比较焦虑", needs: "" });
-  assert.equal(result?.status, "proposed");
-});

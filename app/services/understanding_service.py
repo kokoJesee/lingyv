@@ -149,7 +149,7 @@ class UnderstandingService:
         entry = self._entry(record, receipt['id'])
         if entry.value.revision != receipt['revision']:
             raise RuntimeFailure('operation_superseded', '该操作的结果已被修订或作废。')
-        self._check_refs(record, entry.value.evidence_refs)
+        self._check_refs(record, entry.value.evidence_refs, scope=entry.evidence_scope)
         return self._view(entry)
 
     def _preflight_interrupt(self, record, action, identity, request):
@@ -172,15 +172,16 @@ class UnderstandingService:
             raise RuntimeFailure('understanding_inactive', '理解已拒绝或作废，请提出新理解。')
         if action == 'edit':
             if (request.interpretation == value.interpretation and request.origin == value.origin
-                    and request.evidence_refs == value.evidence_refs):
+                    and request.evidence_refs == value.evidence_refs and request.fields == value.fields):
                 raise RuntimeFailure('session_busy', '未改变理解内容，不能中断当前运行。')
             count = len(record.operations)+len(record.draft_operations)+len(record.wearables.operations)+len(state.operations)
             if count >= self.settings.runtime_max_requests_per_session:
                 raise RuntimeFailure('request_limit_exceeded', '会话操作记录已达上限。')
-            self._check_refs(record, request.evidence_refs, target=identity)
+            self._check_refs(record, request.evidence_refs, scope=entry.evidence_scope, target=identity)
             candidate = Understanding.model_validate({**value.model_dump(),
                 'revision': value.revision+1, 'updated_at': datetime.now(timezone.utc),
                 'interpretation': request.interpretation, 'origin': request.origin,
+                'fields': request.fields,
                 'evidence_refs': request.evidence_refs, 'status': 'proposed',
                 'confirmed_at': None, 'confirmed_revision': None})
             if len(candidate.model_dump_json()) > self.settings.runtime_max_context_chars:
@@ -254,6 +255,7 @@ class UnderstandingService:
                         wearable = self._check_refs(record, request.evidence_refs, target=identity, own_barrier=interrupting)
                         value = Understanding(understanding_id=identity, revision=1, status='proposed',
                             interpretation=request.interpretation, origin=request.origin, evidence_refs=request.evidence_refs,
+                            fields=request.fields,
                             created_at=now, updated_at=now)
                         entry = UnderstandingEntry(value, uuid4(), record.wearables.revision if wearable else None)
                     else:
@@ -264,17 +266,19 @@ class UnderstandingService:
                             raise RuntimeFailure('understanding_inactive', '理解已拒绝或作废，请提出新理解。')
                         fields = {**current.value.model_dump(), 'revision': current.value.revision+1, 'updated_at': now,
                                   'confirmed_at': None, 'confirmed_revision': None}
-                        entry = UnderstandingEntry(current.value, None, current.wearable_revision)
+                        entry = UnderstandingEntry(current.value, None, current.wearable_revision, current.evidence_scope)
                         if action == 'edit':
-                            wearable = self._check_refs(record, request.evidence_refs, target=identity, own_barrier=interrupting)
+                            wearable = self._check_refs(record, request.evidence_refs, scope=current.evidence_scope,
+                                                       target=identity, own_barrier=interrupting)
                             fields.update(interpretation=request.interpretation, origin=request.origin,
+                                          fields=request.fields,
                                           evidence_refs=request.evidence_refs, status='proposed')
                             entry.token = uuid4()
                             entry.wearable_revision = record.wearables.revision if wearable else None
                         elif action == 'confirm':
                             if current.value.status != 'proposed' or current.token != request.confirmation_token:
                                 raise RuntimeFailure('stale_confirmation', '确认令牌已失效。')
-                            self._check_refs(record, current.value.evidence_refs)
+                            self._check_refs(record, current.value.evidence_refs, scope=current.evidence_scope)
                             fields.update(status='confirmed', confirmed_at=now, confirmed_revision=fields['revision'])
                         else:
                             fields['status'] = 'rejected'

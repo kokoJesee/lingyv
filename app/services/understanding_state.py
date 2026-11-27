@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from uuid import UUID
+from typing import Literal
 
 from app.schemas.understanding import Understanding
 
@@ -18,6 +19,7 @@ class UnderstandingEntry:
     value: Understanding
     token: UUID | None
     wearable_revision: int | None = None
+    evidence_scope: Literal['local_analysis', 'model_context'] = 'local_analysis'
 
 
 @dataclass

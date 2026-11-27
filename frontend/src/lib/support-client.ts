@@ -1,15 +1,11 @@
 import type {
-  ArchiveInfo, ConsentRequest, Operation, ReplayRequest, SendSupportMessage, SimulationRequest, StateAnalysis,
+  ArchiveInfo, ConsentRequest, Operation, SendSupportMessage, SimulationRequest, StateAnalysis,
   SupportHealth, SupportNotice, SupportResponse, SupportSession, SupportState, UnderstandingProposal,
   UnderstandingView, UserReport, WearableCatalog, WearableReceipt, WearableTrends,
 } from "./support-types";
 
 const messages: Record<string, string> = {
-  replay_unavailable: "本机 LifeSnaps 选样暂不可用。",
-  replay_local_only: "LifeSnaps 回放旅程未启用模型接口。",
-  replay_context_changed: "LifeSnaps 样本或用途已变化，请重新确认本轮使用的数据。",
-  replay_requires_empty_session: "请为 LifeSnaps 回放开启新测试旅程。",
-  not_configured: "本地支持接口未启用，请先启动后端并配置前端中转地址。",
+  not_configured: "账号支持暂时未连接，请稍后重试，或主动切换到本地演示。",
   invalid_input: "提交内容不符合接口要求，请检查后重试。",
   session_not_found: "这段旅程已不存在，请重新开始。",
   session_ended: "这段旅程已经结束，请开始新的旅程。",
@@ -21,13 +17,20 @@ const messages: Record<string, string> = {
   request_cleared: "这次请求的内容已被清空。",
   run_cancelled: "这次生成已停止，没有提交未完成的回复。",
   model_timeout: "本次支持响应超时。你可以重试或使用现实支持入口。",
-  model_not_configured: "模型未配置。可由服务端显式启用离线工程演示。",
+  model_not_configured: "暂时无法生成理解，请稍后重试，或主动切换到本地演示。",
   model_unavailable: "本次自动支持未能完成，已保留之前的内容。",
   context_limit_exceeded: "这段旅程已超过上下文预算，请保存后开始新旅程。",
   archive_business_consent_required: "请明确同意保存本次旅程的业务数据。",
   archive_version_conflict: "存档版本已变化，请刷新列表后再操作。",
-  session_already_loaded: "该存档已在当前后端打开，请使用已打开的旅程。",
-  upstream_error: "本地支持接口未能完成请求，请检查服务后重试。",
+  session_already_loaded: "这段旅程已经打开，可以继续查看。",
+  upstream_error: "支持服务暂时未能完成请求，请稍后重试。",
+  authentication_required: "请先登录自己的账号，再使用真实支持。",
+  csrf_invalid: "登录状态已更新，请刷新页面后再操作。",
+  model_consent_required: "请先同意本次对话及你选择的记忆发送给模型。",
+  understanding_fields_required: "这份理解缺少完整四栏，请重新生成并核对。",
+  card_not_found: "这张经历卡已不存在，请刷新列表。",
+  card_limit_exceeded: "经历卡已达到数量上限，请整理旧卡片后再保存。",
+  stale_understanding_revision: "理解已更新，请重新载入并确认当前版本。",
 };
 
 export class SupportError extends Error {
@@ -56,7 +59,7 @@ function identity(value: string): string {
   return value;
 }
 
-export function createSupportClient(base = "/api/support") {
+export function createSupportClient(base = "/api/support", options: { csrfToken?: () => string | undefined } = {}) {
   if (!/^\/[a-z0-9/_-]+$/i.test(base) || base.startsWith("//") || base.endsWith("/")) {
     throw new Error("支持接口必须为本站的相对路径。");
   }
@@ -65,9 +68,13 @@ export function createSupportClient(base = "/api/support") {
     signal?.throwIfAborted();
     let response: Response;
     try {
+      const headers: Record<string, string> = {};
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+      const csrfToken = options.csrfToken?.();
+      if (method !== "GET" && csrfToken) headers["x-csrf-token"] = csrfToken;
       response = await fetch(`${base}${path}`, {
         method, signal, credentials: "same-origin", cache: "no-store", redirect: "error",
-        headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+        headers: Object.keys(headers).length ? headers : undefined,
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {
@@ -79,7 +86,9 @@ export function createSupportClient(base = "/api/support") {
     signal?.throwIfAborted();
     if (!response.ok) {
       const failure = result && typeof result === "object" ? result as Record<string, unknown> : {};
-      throw new SupportError(typeof failure.code === "string" ? failure.code : "upstream_error", response.status, notice(failure.support_notice));
+      const detail = failure.detail && typeof failure.detail === "object" ? failure.detail as Record<string, unknown> : {};
+      const code = failure.code ?? detail.code;
+      throw new SupportError(typeof code === "string" ? code : "upstream_error", response.status, notice(failure.support_notice ?? detail.support_notice));
     }
     if (result === null || typeof result !== "object") throw new SupportError("upstream_error", 502);
     return result as T;
@@ -100,9 +109,8 @@ export function createSupportClient(base = "/api/support") {
     clear: (session: string) => request<SupportSession>(`${sessionPath(session)}/messages`, "DELETE"),
     end: (session: string) => request<SupportSession>(`${sessionPath(session)}/end`, "POST"),
     simulate: (session: string, body: SimulationRequest) => request<WearableReceipt>(`${sessionPath(session)}/wearables/simulate`, "POST", body),
-    replay: (session: string, body: ReplayRequest) => request<WearableReceipt>(`${sessionPath(session)}/wearables/replay`, "POST", body),
     setConsent: (session: string, body: ConsentRequest) => request<WearableReceipt>(`${sessionPath(session)}/wearables/consent`, "POST", body),
-    trends: (session: string, params: { as_of: string; days: 7 | 14 | 21 | 30; timezone?: string }, signal?: AbortSignal) => {
+    trends: (session: string, params: { as_of: string; days: 7 | 14 | 30; timezone?: string }, signal?: AbortSignal) => {
       const query = new URLSearchParams({ as_of: params.as_of, days: String(params.days), timezone: params.timezone ?? "Asia/Shanghai" });
       return request<WearableTrends>(`${sessionPath(session)}/wearables/trends?${query}`, "GET", undefined, signal);
     },

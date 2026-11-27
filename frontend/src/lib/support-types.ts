@@ -19,12 +19,15 @@ export type SupportSession = {
   created_at: string;
 };
 export type EvidenceReference = { kind: string; source_id: string; revision: number };
+export type UnderstandingFields = { facts: string; interpretation: string; emotions: string; needs: string };
+export type MemoryReference = { card_id: string; revision: number; title?: string };
 export type Understanding = {
   schema_version: string;
   understanding_id: string;
   revision: number;
   status: "proposed" | "confirmed" | "rejected" | "invalidated";
   interpretation: string;
+  fields?: UnderstandingFields | null;
   origin: "agent_hypothesis" | "user_report";
   evidence_refs: EvidenceReference[];
   created_at: string;
@@ -43,7 +46,6 @@ export type SupportResult = {
   suggested_next_step: string | null;
   memory_update: null;
   follow_up_offer: string | null;
-  canvas_quotes?: Partial<Record<"facts" | "interpretation" | "emotion" | "needs", string | null>> | null;
 };
 export type SupportResponse = {
   session_id: string;
@@ -56,6 +58,8 @@ export type SupportResponse = {
   psychology: { schema_version: string; session_id: string; request_id: string; session_revision: number; result: SupportResult } | null;
   review_status: "unreviewed" | null;
   context_manifest?: { excluded_history_indices: number[]; [key: string]: unknown } | null;
+  generated_understanding?: UnderstandingView | null;
+  memory_refs?: MemoryReference[];
 };
 export type WearableProvider = {
   provider: string;
@@ -72,11 +76,7 @@ export type SupportState = {
   support_route: SupportRoute | null;
   review_status: "unreviewed";
   understandings: UnderstandingView[];
-  wearables: { revision: number; record_count: number; providers: WearableProvider[]; available_timezones?: string[];
-    sample?: {
-      sample_id: string; kind: "simulation" | "replay"; as_of: string; timezone: string;
-      start_date: string | null; end_date: string | null;
-    } | null };
+  wearables: { revision: number; record_count: number; providers: WearableProvider[]; available_timezones?: string[] };
 };
 export type SupportHealth = {
   status: string;
@@ -85,7 +85,6 @@ export type SupportHealth = {
   runtime: {
     psychology_enabled: boolean;
     psychology_demo_mode: boolean;
-    lifesnaps_replay_enabled?: boolean;
     psychology_review_status: string;
     prompt_version: string;
     storage: string;
@@ -166,8 +165,7 @@ export type ArchiveInfo = {
 export type UserReport = { report_id: string; content: string; revision: number };
 export type WearableReceipt = { revision: number; accepted?: number; unchanged?: number; invalid_metrics?: number; changed?: boolean; deleted?: number };
 export type Operation = { operation_id: string };
-export type SendSupportMessage = { content: string; request_id: string; replay_context_revision?: number; correction_of?: { understanding_id: string; expected_revision: number } };
+export type SendSupportMessage = { content: string; request_id: string; model_consent?: true; use_memories?: boolean; correction_of?: { understanding_id: string; expected_revision: number } };
 export type SimulationRequest = Operation & { expected_revision: number; as_of: string; scenario_id: string; seed: number; days?: number; timezone?: string; replace_existing?: boolean };
-export type ReplayRequest = Operation & { expected_revision: number; as_of: string; case_id: string };
 export type ConsentRequest = Operation & { expected_revision: number; provider: string; allowed_metrics: string[]; scopes: Scope[] };
-export type UnderstandingProposal = Operation & { interpretation: string; origin: "agent_hypothesis" | "user_report"; evidence_refs: EvidenceReference[] };
+export type UnderstandingProposal = Operation & { interpretation: string; fields?: UnderstandingFields; origin: "agent_hypothesis" | "user_report"; evidence_refs: EvidenceReference[] };
