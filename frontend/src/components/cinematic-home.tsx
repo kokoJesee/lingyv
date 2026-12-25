@@ -134,7 +134,7 @@ export function CinematicHome({ onNavigate, mainRef }: {
 
     <header className="cinema-nav">
       <button type="button" className="cinema-brand" aria-label="翎语首页" onClick={() => navigate("universe")}>
-        <Image src="/mark.svg" alt="" width={48} height={48} priority />
+        <Image src="/logo.png" alt="" width={54} height={54} priority />
         <span>翎语</span>
       </button>
       <nav className="liquid-glass cinema-desktop-nav" aria-label="主导航">

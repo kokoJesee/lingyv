@@ -474,7 +474,7 @@ function LoveStoneWorkspace({ liveEnabled: productEnabled, account, accountContr
       <header className="site-header" data-scrolled={scrolled}>
         <div className="header-inner">
           <button type="button" className="brand" aria-label="翎语首页" onClick={() => go("universe")}>
-            <span className="brand-mark"><Image src="/mark.svg" width={33} height={33} alt="" priority /></span>
+            <span className="brand-mark"><Image src="/logo.png" width={38} height={38} alt="" priority /></span>
             <span>翎语</span>
           </button>
           <nav id="world-navigation" aria-label="主导航" className="nav-glass" data-open={menuOpen}>

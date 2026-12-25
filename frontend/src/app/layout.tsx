@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "翎语 · 心象宇宙",
   description: "来自未知星球的陪伴，在心象宇宙里和你一起整理感受。",
-  icons: { icon: "/mark.svg" },
+  icons: { icon: "/favicon.png", apple: "/logo.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

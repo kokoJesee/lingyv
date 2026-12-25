@@ -8,7 +8,7 @@
 .world-shell .brand { font-family: "Instrument Serif", Georgia, serif; font-size: 31px; font-weight: 400; gap: 8px; letter-spacing: -.045em; color: #fff; }
 .world-shell .brand > span:last-child span { color: inherit; }
 .world-shell .brand-mark { filter: none; }
-.world-shell .brand-mark img { width: 28px; height: 28px; }
+.world-shell .brand-mark img { width: 34px; height: 34px; object-fit: contain; }
 .world-shell .nav-glass { padding: 5px; background: #ffffff05; border: 1px solid #ffffff1c; backdrop-filter: blur(12px); box-shadow: inset 0 1px 1px #ffffff30; }
 .world-shell .nav-glass button { color: #ffffffbf; font-size: 13px; font-weight: 400; padding: 8px 13px; }
 .world-shell .nav-glass button svg { display: none; }
