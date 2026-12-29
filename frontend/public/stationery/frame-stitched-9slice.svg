@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!--
+    Lingyv Warm Cream Cotton-Paper Stitched Thread 9-Slice Frame
+    Usage: border-image: url('assets/stationery/frame-stitched-9slice.svg') 48 / 24px round;
+    Clean 48px rounded stitched corners with hand-sewn running stitch and linen corner cross-tacks.
+  -->
+  <defs>
+    <filter id="stitchShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="0.8" stdDeviation="0.6" flood-color="#7B5D4A" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Soft outer cotton paper deckle rim -->
+  <rect x="6" y="6" width="228" height="228" rx="18" ry="18" fill="none" stroke="#E7D8C5" stroke-width="2.5"/>
+  <!-- Subtle recessed letterpress crease -->
+  <rect x="11" y="11" width="218" height="218" rx="14" ry="14" fill="none" stroke="#EFE4D6" stroke-width="1"/>
+
+  <!-- Hand-stitched warm linen thread (rounded rectangle dashed with subtle drop shadow) -->
+  <g filter="url(#stitchShadow)">
+    <rect x="17" y="17" width="206" height="206" rx="11" ry="11"
+          fill="none" stroke="#B68E75" stroke-width="1.9"
+          stroke-dasharray="7.5 5.2" stroke-linecap="round"/>
+    <!-- Highlight thread sheen -->
+    <rect x="17" y="16.4" width="206" height="206" rx="11" ry="11"
+          fill="none" stroke="#E5CEBC" stroke-width="0.6"
+          stroke-dasharray="7.5 5.2" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Delicate corner cross-stitch tacks (within 48px corner slices) -->
+  <g stroke="#C67B8E" stroke-width="1.45" stroke-linecap="round" opacity="0.85">
+    <!-- Top-left tack -->
+    <line x1="25" y1="25" x2="31" y2="31"/>
+    <line x1="31" y1="25" x2="25" y2="31"/>
+    <!-- Top-right tack -->
+    <line x1="215" y1="25" x2="209" y2="31"/>
+    <line x1="209" y1="25" x2="215" y2="31"/>
+    <!-- Bottom-left tack -->
+    <line x1="25" y1="215" x2="31" y2="209"/>
+    <line x1="31" y1="215" x2="25" y2="209"/>
+    <!-- Bottom-right tack -->
+    <line x1="215" y1="215" x2="209" y2="209"/>
+    <line x1="209" y1="215" x2="215" y2="209"/>
+  </g>
+
+  <!-- Subtle pin-prick needle holes near each corner tack -->
+  <g fill="#9E7B64" opacity="0.45">
+    <circle cx="24.5" cy="24.5" r="0.9"/><circle cx="31.5" cy="31.5" r="0.9"/>
+    <circle cx="215.5" cy="24.5" r="0.9"/><circle cx="208.5" cy="31.5" r="0.9"/>
+    <circle cx="24.5" cy="215.5" r="0.9"/><circle cx="31.5" cy="208.5" r="0.9"/>
+    <circle cx="215.5" cy="215.5" r="0.9"/><circle cx="208.5" cy="208.5" r="0.9"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <!-- Translucent Warm Cream & Antique Gold Botanical Vine Washi Tape with Torn Ends -->
+  <defs>
+    <clipPath id="tornGold">
+      <path d="M 9 5 L 210 4 L 214 11 L 207 17 L 213 23 L 206 29 L 214 35 L 208 42 L 11 43 L 5 36 L 12 30 L 6 24 L 13 18 L 6 12 Z"/>
+    </clipPath>
+    <pattern id="goldVine" width="56" height="48" patternUnits="userSpaceOnUse">
+      <rect width="56" height="48" fill="#F5E6C8" fill-opacity="0.74"/>
+      <!-- Delicate flowing gold vine -->
+      <path d="M 0 25 Q 14 16 28 24 T 56 24" fill="none" stroke="#C59642" stroke-width="1.2" stroke-opacity="0.78"/>
+      <!-- Leaves alternating along vine -->
+      <path d="M 12 20 C 13 13 20 11 22 15 C 18 18 15 20 12 20 Z" fill="#D2A54E" fill-opacity="0.7"/>
+      <path d="M 24 23 C 23 30 30 34 33 30 C 29 27 26 25 24 23 Z" fill="#B98A3A" fill-opacity="0.62"/>
+      <path d="M 39 21 C 41 14 48 13 50 17 C 46 20 42 21 39 21 Z" fill="#D2A54E" fill-opacity="0.7"/>
+      <path d="M 6 26 C 4 32 10 35 13 32 C 10 29 8 27 6 26 Z" fill="#B98A3A" fill-opacity="0.55"/>
+      <!-- Tiny golden berries -->
+      <circle cx="33" cy="17" r="1.4" fill="#C9963D" fill-opacity="0.8"/>
+      <circle cx="48" cy="30" r="1.3" fill="#C9963D" fill-opacity="0.72"/>
+      <circle cx="17" cy="33" r="1.1" fill="#FFFBF2" fill-opacity="0.8"/>
+    </pattern>
+    <filter id="washiLiftGold" x="-4%" y="-12%" width="108%" height="128%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#7B5E2E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g filter="url(#washiLiftGold)">
+    <g clip-path="url(#tornGold)">
+      <rect x="0" y="0" width="220" height="48" fill="url(#goldVine)"/>
+      <path d="M 16 12 Q 66 10 118 13 M 98 37 Q 152 34 202 38"
+            fill="none" stroke="#FFFDF7" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+      <rect x="0" y="4" width="220" height="3.2" fill="#FFFFFF" fill-opacity="0.32"/>
+      <rect x="0" y="40.5" width="220" height="3.5" fill="#A67B34" fill-opacity="0.1"/>
+    </g>
+    <path d="M 9 5 L 210 4 L 214 11 L 207 17 L 213 23 L 206 29 L 214 35 L 208 42 L 11 43 L 5 36 L 12 30 L 6 24 L 13 18 L 6 12 Z"
+          fill="none" stroke="#CCA050" stroke-width="0.6" stroke-opacity="0.48"/>
+  </g>
+</svg>

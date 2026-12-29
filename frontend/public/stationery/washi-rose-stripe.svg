@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <!-- Translucent Blush-Rose Diagonal Stripe Washi Tape with Torn Zig-Zag Ends -->
+  <defs>
+    <clipPath id="tornRose">
+      <path d="M 10 5 L 208 4 L 213 9 L 206 14 L 214 19 L 208 25 L 215 31 L 207 37 L 212 43 L 12 44 L 6 38 L 13 32 L 5 26 L 12 20 L 6 14 L 13 9 Z"/>
+    </clipPath>
+    <pattern id="roseStripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="16" height="16" fill="#F6D5DE" fill-opacity="0.72"/>
+      <rect x="0" y="0" width="6.5" height="16" fill="#E38FA8" fill-opacity="0.46"/>
+      <line x1="9.5" y1="0" x2="9.5" y2="16" stroke="#FFF8F4" stroke-width="1.2" stroke-opacity="0.6"/>
+    </pattern>
+    <filter id="washiLift" x="-4%" y="-12%" width="108%" height="128%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#7B4B5A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g filter="url(#washiLift)">
+    <g clip-path="url(#tornRose)">
+      <rect x="0" y="0" width="220" height="48" fill="url(#roseStripe)"/>
+      <!-- Soft translucent mulberry paper fibers -->
+      <path d="M 18 11 Q 52 9 86 12 M 120 35 Q 160 32 198 36 M 44 26 Q 94 29 144 24"
+            fill="none" stroke="#FFFBF7" stroke-width="0.9" stroke-opacity="0.42" stroke-linecap="round"/>
+      <!-- Gentle top/bottom translucent tape sheen -->
+      <rect x="0" y="4" width="220" height="3.5" fill="#FFFFFF" fill-opacity="0.28"/>
+      <rect x="0" y="40.5" width="220" height="3.5" fill="#B86B82" fill-opacity="0.1"/>
+    </g>
+    <!-- Delicate deckle edge outline -->
+    <path d="M 10 5 L 208 4 L 213 9 L 206 14 L 214 19 L 208 25 L 215 31 L 207 37 L 212 43 L 12 44 L 6 38 L 13 32 L 5 26 L 12 20 L 6 14 L 13 9 Z"
+          fill="none" stroke="#D98CA3" stroke-width="0.6" stroke-opacity="0.45"/>
+  </g>
+</svg>

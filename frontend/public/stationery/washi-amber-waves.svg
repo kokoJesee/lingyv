@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <!-- Translucent Peach-Tangerine & Sea-Teal Scalloped Wave Washi Tape with Torn Ends -->
+  <defs>
+    <clipPath id="tornAmber">
+      <path d="M 11 5 L 209 4 L 214 10 L 207 15 L 215 21 L 208 27 L 214 33 L 206 38 L 211 43 L 10 44 L 5 37 L 12 31 L 6 25 L 13 19 L 6 13 L 12 8 Z"/>
+    </clipPath>
+    <pattern id="amberWaves" width="36" height="48" patternUnits="userSpaceOnUse">
+      <rect width="36" height="48" fill="#FDE5CD" fill-opacity="0.78"/>
+      <!-- Soft tangerine sunlit band -->
+      <path d="M 0 13 Q 9 6 18 13 T 36 13 L 36 22 Q 27 15 18 22 T 0 22 Z" fill="#F29B5E" fill-opacity="0.46"/>
+      <!-- Scalloped sea-teal wave ribbon -->
+      <path d="M 0 27 Q 9 20 18 27 T 36 27 L 36 35 Q 27 28 18 35 T 0 35 Z" fill="#3EA2AD" fill-opacity="0.42"/>
+      <!-- Crisp scalloped crests -->
+      <path d="M 0 13 Q 9 6 18 13 T 36 13" fill="none" stroke="#E07A2F" stroke-width="1.15" stroke-opacity="0.72"/>
+      <path d="M 0 27 Q 9 20 18 27 T 36 27" fill="none" stroke="#2E8B99" stroke-width="1.15" stroke-opacity="0.74"/>
+      <path d="M 0 39 Q 9 34 18 39 T 36 39" fill="none" stroke="#E89B4C" stroke-width="0.9" stroke-opacity="0.58"/>
+      <!-- Tiny foam & golden sun dots -->
+      <circle cx="9" cy="18" r="1.2" fill="#FFFDF7" fill-opacity="0.82"/>
+      <circle cx="27" cy="31" r="1.2" fill="#FFFDF7" fill-opacity="0.8"/>
+      <circle cx="18" cy="8" r="1.0" fill="#E07A2F" fill-opacity="0.65"/>
+    </pattern>
+    <filter id="washiLiftAmber" x="-4%" y="-12%" width="108%" height="128%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#8F4E24" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g filter="url(#washiLiftAmber)">
+    <g clip-path="url(#tornAmber)">
+      <rect x="0" y="0" width="220" height="48" fill="url(#amberWaves)"/>
+      <!-- Mulberry paper fiber wisps -->
+      <path d="M 18 11 Q 72 9 126 12 M 92 38 Q 148 35 202 39"
+            fill="none" stroke="#FFFDF8" stroke-width="0.85" stroke-opacity="0.44" stroke-linecap="round"/>
+      <rect x="0" y="4" width="220" height="3.2" fill="#FFFFFF" fill-opacity="0.3"/>
+      <rect x="0" y="40.5" width="220" height="3.5" fill="#B5642E" fill-opacity="0.11"/>
+    </g>
+    <path d="M 11 5 L 209 4 L 214 10 L 207 15 L 215 21 L 208 27 L 214 33 L 206 38 L 211 43 L 10 44 L 5 37 L 12 31 L 6 25 L 13 19 L 6 13 L 12 8 Z"
+          fill="none" stroke="#DC8D54" stroke-width="0.6" stroke-opacity="0.48"/>
+  </g>
+</svg>

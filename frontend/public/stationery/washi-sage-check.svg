@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <!-- Translucent Sage-Mint Fine Gingham Check Washi Tape with Torn Ends -->
+  <defs>
+    <clipPath id="tornSage">
+      <path d="M 11 4 L 209 5 L 213 11 L 207 16 L 215 22 L 208 28 L 214 34 L 207 40 L 211 44 L 10 43 L 6 37 L 13 31 L 5 25 L 12 19 L 7 13 L 12 8 Z"/>
+    </clipPath>
+    <pattern id="sageCheck" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#E3F2EA" fill-opacity="0.72"/>
+      <rect x="0" y="0" width="9" height="18" fill="#89C4A7" fill-opacity="0.28"/>
+      <rect x="0" y="0" width="18" height="9" fill="#89C4A7" fill-opacity="0.28"/>
+      <!-- Fine woven thread lines -->
+      <line x1="9" y1="0" x2="9" y2="18" stroke="#FFFFFF" stroke-width="0.6" stroke-opacity="0.45"/>
+      <line x1="0" y1="9" x2="18" y2="9" stroke="#FFFFFF" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+    <filter id="washiLiftSage" x="-4%" y="-12%" width="108%" height="128%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#3C6B57" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#washiLiftSage)">
+    <g clip-path="url(#tornSage)">
+      <rect x="0" y="0" width="220" height="48" fill="url(#sageCheck)"/>
+      <path d="M 24 15 Q 78 13 130 16 M 88 34 Q 146 32 196 35"
+            fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.42" stroke-linecap="round"/>
+      <rect x="0" y="4" width="220" height="3.2" fill="#FFFFFF" fill-opacity="0.28"/>
+      <rect x="0" y="40.5" width="220" height="3.5" fill="#4D8A6E" fill-opacity="0.1"/>
+    </g>
+    <path d="M 11 4 L 209 5 L 213 11 L 207 16 L 215 22 L 208 28 L 214 34 L 207 40 L 211 44 L 10 43 L 6 37 L 13 31 L 5 25 L 12 19 L 7 13 L 12 8 Z"
+          fill="none" stroke="#7EB99B" stroke-width="0.6" stroke-opacity="0.48"/>
+  </g>
+</svg>

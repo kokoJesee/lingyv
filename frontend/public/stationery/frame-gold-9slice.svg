@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!--
+    Lingyv Antique Gold Botanical-Celestial 9-Slice Frame
+    Usage: border-image: url('assets/stationery/frame-gold-9slice.svg') 64 / 32px round;
+    Symmetrical 64px corners + clean straight 112px middle rails (64..176).
+  -->
+  <defs>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7C983"/>
+      <stop offset="48%" stop-color="#C89B4B"/>
+      <stop offset="100%" stop-color="#A67A32"/>
+    </linearGradient>
+    <linearGradient id="goldFine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFBE74"/>
+      <stop offset="100%" stop-color="#B7893D"/>
+    </linearGradient>
+    <!-- Single top-left corner botanical-celestial filigree (0..64, 0..64), mirrored to all 4 corners -->
+    <g id="cornerFiligree">
+      <!-- Outer & inner corner miter lines reaching exact slice boundary 64 -->
+      <path d="M 10 64 L 10 22 Q 10 10 22 10 L 64 10" fill="none" stroke="url(#goldLeaf)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 17 64 L 17 26 Q 17 17 26 17 L 64 17" fill="none" stroke="url(#goldFine)" stroke-width="1" opacity="0.82"/>
+      <!-- Corner double-scroll bracket -->
+      <path d="M 17 44 C 24 42 29 36 29 29 C 36 29 42 24 44 17" fill="none" stroke="url(#goldLeaf)" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M 22 48 C 28 45 33 40 34 34 C 40 33 45 28 48 22" fill="none" stroke="#C89B4B" stroke-width="0.9" opacity="0.65" stroke-linecap="round"/>
+      <!-- Tiny 4-point celestial star nestled in the corner curve -->
+      <path d="M 24 18.5 L 25.4 22.6 L 29.5 24 L 25.4 25.4 L 24 29.5 L 22.6 25.4 L 18.5 24 L 22.6 22.6 Z" fill="url(#goldLeaf)"/>
+      <!-- Botanical laurel leaves radiating along top & left rails -->
+      <path d="M 41 13.5 C 44 8.5 51 8 54 11.5 C 49.5 14 45 14.8 41 13.5 Z" fill="#D5AE5D" opacity="0.9"/>
+      <path d="M 47 19.5 C 51 17 56.5 18.5 58 22 C 53 23 49 22 47 19.5 Z" fill="#C89B4B" opacity="0.72"/>
+      <path d="M 13.5 41 C 8.5 44 8 51 11.5 54 C 14 49.5 14.8 45 13.5 41 Z" fill="#D5AE5D" opacity="0.9"/>
+      <path d="M 19.5 47 C 17 51 18.5 56.5 22 58 C 23 53 22 49 19.5 47 Z" fill="#C89B4B" opacity="0.72"/>
+      <!-- Delicate stardust dots -->
+      <circle cx="35.5" cy="23" r="1.35" fill="#DFBE74"/>
+      <circle cx="23" cy="35.5" r="1.35" fill="#DFBE74"/>
+      <circle cx="10" cy="10" r="2.2" fill="#E7C983" stroke="#A67A32" stroke-width="0.7"/>
+      <circle cx="60" cy="13.5" r="1.1" fill="#C89B4B" opacity="0.75"/>
+      <circle cx="13.5" cy="60" r="1.1" fill="#C89B4B" opacity="0.75"/>
+    </g>
+  </defs>
+
+  <!-- Subtle warm parchment interior tint only at rim (center remains completely transparent) -->
+  <!-- Straight repeatable middle rails (64..176) -->
+  <!-- Top rail -->
+  <line x1="64" y1="10" x2="176" y2="10" stroke="url(#goldLeaf)" stroke-width="2.2"/>
+  <line x1="64" y1="17" x2="176" y2="17" stroke="url(#goldFine)" stroke-width="1" opacity="0.82"/>
+  <path d="M 88 13.5 L 106 13.5 M 134 13.5 L 152 13.5" stroke="#C89B4B" stroke-width="0.85" stroke-dasharray="2 3.5" opacity="0.7"/>
+  <path d="M 120 8.5 L 121.6 12.1 L 125.2 13.5 L 121.6 14.9 L 120 18.5 L 118.4 14.9 L 114.8 13.5 L 118.4 12.1 Z" fill="url(#goldLeaf)"/>
+
+  <!-- Bottom rail -->
+  <line x1="64" y1="230" x2="176" y2="230" stroke="url(#goldLeaf)" stroke-width="2.2"/>
+  <line x1="64" y1="223" x2="176" y2="223" stroke="url(#goldFine)" stroke-width="1" opacity="0.82"/>
+  <path d="M 88 226.5 L 106 226.5 M 134 226.5 L 152 226.5" stroke="#C89B4B" stroke-width="0.85" stroke-dasharray="2 3.5" opacity="0.7"/>
+  <path d="M 120 221.5 L 121.6 225.1 L 125.2 226.5 L 121.6 227.9 L 120 231.5 L 118.4 227.9 L 114.8 226.5 L 118.4 225.1 Z" fill="url(#goldLeaf)"/>
+
+  <!-- Left rail -->
+  <line x1="10" y1="64" x2="10" y2="176" stroke="url(#goldLeaf)" stroke-width="2.2"/>
+  <line x1="17" y1="64" x2="17" y2="176" stroke="url(#goldFine)" stroke-width="1" opacity="0.82"/>
+  <path d="M 13.5 88 L 13.5 106 M 13.5 134 L 13.5 152" stroke="#C89B4B" stroke-width="0.85" stroke-dasharray="2 3.5" opacity="0.7"/>
+  <path d="M 13.5 114.8 L 14.9 118.4 L 18.5 120 L 14.9 121.6 L 13.5 125.2 L 12.1 121.6 L 8.5 120 L 12.1 118.4 Z" fill="url(#goldLeaf)"/>
+
+  <!-- Right rail -->
+  <line x1="230" y1="64" x2="230" y2="176" stroke="url(#goldLeaf)" stroke-width="2.2"/>
+  <line x1="223" y1="64" x2="223" y2="176" stroke="url(#goldFine)" stroke-width="1" opacity="0.82"/>
+  <path d="M 226.5 88 L 226.5 106 M 226.5 134 L 226.5 152" stroke="#C89B4B" stroke-width="0.85" stroke-dasharray="2 3.5" opacity="0.7"/>
+  <path d="M 226.5 114.8 L 227.9 118.4 L 231.5 120 L 227.9 121.6 L 226.5 125.2 L 225.1 121.6 L 221.5 120 L 225.1 118.4 Z" fill="url(#goldLeaf)"/>
+
+  <!-- Four symmetrical corners -->
+  <use href="#cornerFiligree"/>
+  <use href="#cornerFiligree" transform="translate(240,0) scale(-1,1)"/>
+  <use href="#cornerFiligree" transform="translate(0,240) scale(1,-1)"/>
+  <use href="#cornerFiligree" transform="translate(240,240) scale(-1,-1)"/>
+</svg>

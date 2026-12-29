@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Enamel & Antique Brass 4-Point Celestial Star Tack Pin -->
+  <defs>
+    <radialGradient id="brassRim" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F8E4A8"/>
+      <stop offset="50%" stop-color="#CFA049"/>
+      <stop offset="100%" stop-color="#8B6223"/>
+    </radialGradient>
+    <radialGradient id="enamelCore" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF7E4"/>
+      <stop offset="55%" stop-color="#F2D7A0"/>
+      <stop offset="100%" stop-color="#D4A453"/>
+    </radialGradient>
+    <filter id="pinDrop" x="-25%" y="-20%" width="155%" height="160%">
+      <feDropShadow dx="2.2" dy="4.2" stdDeviation="2.8" flood-color="#4A3222" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <!-- Pin shadow cast onto cotton paper -->
+  <ellipse cx="43" cy="48" rx="18" ry="15" fill="#5A3F2E" opacity="0.16"/>
+
+  <g filter="url(#pinDrop)">
+    <!-- Subtle circular brass backing collar -->
+    <circle cx="40" cy="40" r="19" fill="url(#brassRim)" stroke="#7F571E" stroke-width="1"/>
+    <circle cx="40" cy="40" r="15.5" fill="#F8EBD4" stroke="#C49341" stroke-width="0.9"/>
+
+    <!-- Fine celestial engraved compass rays on collar -->
+    <g stroke="#B88737" stroke-width="0.9" opacity="0.7" stroke-linecap="round">
+      <line x1="29" y1="29" x2="32.5" y2="32.5"/>
+      <line x1="51" y1="29" x2="47.5" y2="32.5"/>
+      <line x1="29" y1="51" x2="32.5" y2="47.5"/>
+      <line x1="51" y1="51" x2="47.5" y2="47.5"/>
+    </g>
+
+    <!-- Raised 4-point brass star head -->
+    <path d="M 40 12 L 45.6 34.4 L 68 40 L 45.6 45.6 L 40 68 L 34.4 45.6 L 12 40 L 34.4 34.4 Z"
+          fill="url(#brassRim)" stroke="#865B1F" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Inner warm cream-gold enamel inlay -->
+    <path d="M 40 18.5 L 44.1 35.9 L 61.5 40 L 44.1 44.1 L 40 61.5 L 35.9 44.1 L 18.5 40 L 35.9 35.9 Z"
+          fill="url(#enamelCore)"/>
+    <!-- Faceted star ridge lines -->
+    <path d="M 40 18.5 L 40 61.5 M 18.5 40 L 61.5 40" stroke="#A87A30" stroke-width="0.75" opacity="0.55"/>
+    <!-- Central pearl-gold pin stud -->
+    <circle cx="40" cy="40" r="4.6" fill="#E3BA68" stroke="#8E6222" stroke-width="0.9"/>
+    <circle cx="38.5" cy="38.5" r="1.6" fill="#FFFDF4" opacity="0.92"/>
+  </g>
+</svg>

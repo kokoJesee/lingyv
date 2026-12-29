@@ -1,4 +1,4 @@
-export type CompanionId = "shiguang" | "weilan" | "qiyu";
+export type CompanionId = "shiguang" | "juyan" | "langzai" | "ronger" | "weilan" | "qiyu";
 
 export type CompanionReply = {
   session_id: string;

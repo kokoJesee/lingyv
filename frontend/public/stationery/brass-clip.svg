@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 136" width="64" height="136">
+  <!-- Tactile Antique Brass Paperclip with Specular Highlight & Layered Wire Depth -->
+  <defs>
+    <linearGradient id="brassWire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DC9B"/>
+      <stop offset="32%" stop-color="#CFA04E"/>
+      <stop offset="72%" stop-color="#9A6D29"/>
+      <stop offset="100%" stop-color="#DFB86B"/>
+    </linearGradient>
+    <linearGradient id="brassSpec" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4CE" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#E7C476" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFF4CE" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="clipShadow" x="-25%" y="-10%" width="150%" height="124%">
+      <feDropShadow dx="2" dy="3.5" stdDeviation="2.4" flood-color="#563C24" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#clipShadow)">
+    <!-- Back wire loop (sits tucked behind top paper edge when positioned on card rim) -->
+    <path d="M 22 46 L 22 96 C 22 108 42 108 42 96 L 42 30"
+          fill="none" stroke="#8C6223" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+    <path d="M 22 46 L 22 96 C 22 108 42 108 42 96 L 42 30"
+          fill="none" stroke="url(#brassWire)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Front continuous paperclip wire -->
+    <path d="M 42 30 C 42 11 16 11 16 30 L 16 102 C 16 125 48 125 48 102 L 48 38 C 48 25 28 25 28 38 L 28 88"
+          fill="none" stroke="#75501B" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 42 30 C 42 11 16 11 16 30 L 16 102 C 16 125 48 125 48 102 L 48 38 C 48 25 28 25 28 38 L 28 88"
+          fill="none" stroke="url(#brassWire)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Specular metallic rim highlight -->
+    <path d="M 41 29 C 41 12.8 17.2 12.8 17.2 30 L 17.2 102 C 17.2 123 46.8 123 46.8 102 L 46.8 38 C 46.8 26.8 29.2 26.8 29.2 38 L 29.2 87"
+          fill="none" stroke="url(#brassSpec)" stroke-width="1.35" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -63,3 +63,15 @@ def test_companion_prompt_is_world_facing_and_not_a_report():
     assert "来自弦月环" in prompt
     assert "不输出 JSON" in prompt
     assert "自然中文聊天" in prompt
+
+
+def test_rainbow_planet_companions_have_world_prompts():
+    for companion_id, expected_name, expected_planet in [
+        ("juyan", "橘盐", "橘尾屿"),
+        ("langzai", "浪仔", "虹汐湾"),
+        ("ronger", "绒耳", "苔月秘森"),
+    ]:
+        prompt = build_companion_prompt(companion_id, [])
+        assert f"天外来客“{expected_name}”" in prompt
+        assert f"来自{expected_planet}" in prompt
+        assert "不输出 JSON" in prompt

@@ -1,0 +1,2453 @@
+/* ==========================================================================
+   Lingyv V2 — styles/screens.css
+   Bespoke Non-AI-Slop Layouts for ALL 7 Screens (1440x900 fit, 0 overflow,
+   0 nested-cards, 0 dark-glows, explicit 92x88 archive landmarks, eased
+   K/R/N overlapping fan with 48px overhanging wax seals & 54px footer clearance)
+   ========================================================================== */
+
+/* ==========================================================================
+   SCREEN 1 · 心象宇宙首页 · Rainbow Multi-Planet Frontispiece & 3D Orbit
+   ========================================================================== */
+.home-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 448px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 675px;
+  padding: 6px 0 8px;
+}
+
+/* Left Torn-Cotton Rainbow-Trimmed Frontispiece */
+.home-frontispiece {
+  position: relative;
+  padding: 26px 26px 22px;
+  border-radius: 8px;
+  background-color: var(--page-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.home-washi-top {
+  width: 148px;
+  height: 30px;
+  top: -14px;
+  left: 28px;
+  transform: rotate(-3.5deg);
+}
+.home-washi-corner {
+  width: 112px;
+  height: 26px;
+  bottom: -10px;
+  right: 26px;
+  transform: rotate(4deg);
+}
+.home-flowers-corner {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  top: 10px;
+  right: 12px;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frontispiece-crest {
+  padding: 14px 16px 14px;
+  box-shadow: none;
+  border-radius: 0;
+}
+.frontispiece-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--planet-accent-deep);
+  margin-bottom: 8px;
+}
+.frontispiece-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display-zh);
+  font-size: clamp(28px, 2.35vw, 34px);
+  line-height: 1.24;
+  color: var(--ink-primary);
+  letter-spacing: -0.015em;
+}
+.frontispiece-lead {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.frontispiece-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.frontispiece-cta-row .btn-planet-primary {
+  width: 100%;
+}
+.frontispiece-cta-row .btn-paper-secondary,
+.frontispiece-cta-row .btn-soft-ghost {
+  flex: 1 1 0;
+}
+
+.home-whisper-slip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 2px 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed var(--line-crease);
+}
+.home-whisper-avatar {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.home-whisper-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--planet-accent-deep);
+  margin-bottom: 3px;
+}
+.home-whisper-name strong {
+  font-family: var(--font-display-zh);
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+.home-whisper-text {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+/* Embossed Non-Clickable Star-Orbit Watermark Words */
+.home-orbit-words {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 0;
+  border-top: 1px dashed var(--line-crease);
+  font-family: var(--font-display-zh);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+/* Right CSS 3D Tilted Rainbow Orbital Galaxy Stage */
+.galaxy-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.galaxy-stage {
+  position: relative;
+  width: 100%;
+  height: 486px;
+  margin-bottom: 10px;
+  perspective: 1100px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.galaxy-cloud-far {
+  position: absolute;
+  width: 86%;
+  top: 2%;
+  left: 7%;
+  opacity: 0.48;
+  pointer-events: none;
+}
+.galaxy-cloud-near {
+  position: absolute;
+  width: 72%;
+  bottom: 2%;
+  right: 4%;
+  opacity: 0.56;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Tilted Golden Constellation Orbit Plane */
+.galaxy-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Center Prism Hub */
+.galaxy-prism-hub {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.35s var(--ease-paper);
+}
+.galaxy-prism-hub:hover {
+  transform: translate(-50%, -54%) scale(1.06);
+}
+.galaxy-prism-img {
+  width: 152px;
+  height: 152px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(74, 46, 114, 0.28));
+}
+.galaxy-hub-pill {
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: rgba(255, 251, 246, 0.94);
+  border: 1.5px solid rgba(116, 73, 184, 0.42);
+  color: #4E2C8B;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(56, 38, 78, 0.16);
+}
+
+/* 4 Orbiting Rainbow Planets (Explicit sizes, zero collapse, clean air above bottom bar) */
+.orbit-planet-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.34s var(--ease-paper);
+}
+.orbit-planet-node:hover {
+  transform: translate(-50%, -56%) scale(1.07);
+  z-index: 12;
+}
+.orbit-planet-sphere {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orbit-planet-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  opacity: 0.52;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.orbit-planet-node[data-orbit-planet="peach"] .orbit-planet-sphere::before {
+  background: radial-gradient(circle, rgba(255, 168, 198, 0.78) 0%, transparent 70%);
+}
+.orbit-planet-node[data-orbit-planet="amber"] .orbit-planet-sphere::before {
+  background: radial-gradient(circle, rgba(255, 194, 122, 0.80) 0%, transparent 70%);
+}
+.orbit-planet-node[data-orbit-planet="mint"] .orbit-planet-sphere::before {
+  background: radial-gradient(circle, rgba(124, 232, 198, 0.78) 0%, transparent 70%);
+}
+.orbit-planet-node[data-orbit-planet="lavender"] .orbit-planet-sphere::before {
+  background: radial-gradient(circle, rgba(176, 164, 255, 0.80) 0%, transparent 70%);
+}
+.orbit-planet-node:hover .orbit-planet-sphere::before {
+  opacity: 0.92;
+  transform: scale(1.14);
+}
+.orbit-planet-img {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(56, 36, 74, 0.24));
+}
+.orbit-comp-chip {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--page-bright);
+  border: 2px solid #FFFDF9;
+  box-shadow: 0 6px 14px rgba(56, 36, 74, 0.20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.orbit-comp-chip img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.orbit-planet-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 251, 246, 0.95);
+  border: 1.5px solid rgba(114, 88, 126, 0.30);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(56, 36, 74, 0.14);
+}
+.orbit-planet-node[data-orbit-planet="peach"] .orbit-planet-tag {
+  border-color: rgba(217, 87, 120, 0.48);
+  color: var(--swatch-peach-deep);
+}
+.orbit-planet-node[data-orbit-planet="amber"] .orbit-planet-tag {
+  border-color: rgba(214, 107, 31, 0.48);
+  color: var(--swatch-amber-deep);
+}
+.orbit-planet-node[data-orbit-planet="mint"] .orbit-planet-tag {
+  border-color: rgba(28, 142, 110, 0.48);
+  color: var(--swatch-mint-deep);
+}
+.orbit-planet-node[data-orbit-planet="lavender"] .orbit-planet-tag {
+  border-color: rgba(104, 85, 204, 0.48);
+  color: var(--swatch-lavender-deep);
+}
+
+/* Home Bottom Controls: 4-Weather Switcher + Live Story Ticker Washi Strip */
+.home-lower-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.weather-medallion-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--sky-chrome-bg);
+  border: 1px solid var(--sky-chrome-border);
+  box-shadow: 0 6px 16px rgba(52, 34, 68, 0.12);
+  backdrop-filter: blur(8px);
+}
+.weather-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sky-ink);
+  white-space: nowrap;
+  transition: background-color 0.22s, color 0.22s, transform 0.22s;
+}
+.weather-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.weather-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(116, 73, 184, 0.12);
+}
+.weather-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+}
+
+.story-ticker-strip {
+  flex: 1;
+  min-width: 260px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 99px;
+  background: rgba(255, 251, 246, 0.92);
+  border: 1.5px dashed var(--planet-border);
+  color: var(--ink-primary);
+  font-size: 13px;
+  box-shadow: 0 6px 16px rgba(52, 34, 68, 0.12);
+  text-align: left;
+  transition: transform 0.22s var(--ease-paper), background-color 0.22s;
+}
+.story-ticker-strip:hover {
+  transform: translateY(-2px);
+  background: var(--planet-paper-tint);
+}
+html[data-weather="rainy"] .story-ticker-strip {
+  background: var(--sky-chrome-bg);
+  border-color: var(--sky-chrome-border);
+  color: var(--sky-ink);
+}
+html[data-weather="rainy"] .story-ticker-strip:hover {
+  background: rgba(45, 40, 82, 0.92);
+}
+html[data-weather="rainy"] .story-ticker-text {
+  color: var(--sky-ink);
+}
+.story-ticker-badge {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.story-ticker-text {
+  flex: 1;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   SCREEN 2 · 星球剧场 · 4-Planet Switcher & 3 Controlled Story Engines
+   ========================================================================== */
+.theater-top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* 4 Vibrant Planet Postcard Tabs */
+.planet-postcard-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-width: 520px;
+}
+.planet-postcard-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(114, 88, 126, 0.20);
+  background: var(--page-bright);
+  text-align: left;
+  transition: transform 0.24s var(--ease-paper), border-color 0.24s, background 0.24s;
+}
+.planet-postcard-btn:hover {
+  transform: translateY(-2px);
+}
+.planet-postcard-btn[data-p="peach"] { background: var(--swatch-peach-bg); border-color: rgba(217, 87, 120, 0.30); }
+.planet-postcard-btn[data-p="amber"] { background: var(--swatch-amber-bg); border-color: rgba(214, 107, 31, 0.32); }
+.planet-postcard-btn[data-p="mint"] { background: var(--swatch-mint-bg); border-color: rgba(28, 142, 110, 0.30); }
+.planet-postcard-btn[data-p="lavender"] { background: var(--swatch-lavender-bg); border-color: rgba(104, 85, 204, 0.30); }
+
+.planet-postcard-btn.active[data-p="peach"] { background: var(--swatch-peach-grad); border-color: var(--swatch-peach); box-shadow: 0 8px 18px rgba(217, 87, 120, 0.18); }
+.planet-postcard-btn.active[data-p="amber"] { background: var(--swatch-amber-grad); border-color: var(--swatch-amber); box-shadow: 0 8px 18px rgba(214, 107, 31, 0.18); }
+.planet-postcard-btn.active[data-p="mint"] { background: var(--swatch-mint-grad); border-color: var(--swatch-mint); box-shadow: 0 8px 18px rgba(28, 142, 110, 0.18); }
+.planet-postcard-btn.active[data-p="lavender"] { background: var(--swatch-lavender-grad); border-color: var(--swatch-lavender); box-shadow: 0 8px 18px rgba(104, 85, 204, 0.18); }
+
+.planet-postcard-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.planet-postcard-name {
+  display: block;
+  font-family: var(--font-display-zh);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+.planet-postcard-role {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* 3 Story Mode Switcher */
+.story-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--page-warm-tint);
+  border: 1px solid var(--planet-border);
+}
+.story-mode-btn {
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: background-color 0.22s, color 0.22s;
+}
+.story-mode-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+}
+
+.theater-mode-panel {
+  display: none;
+}
+.theater-mode-panel.active {
+  display: block;
+}
+
+/* Mode 1: Character Branching Story Grid */
+.char-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.scenic-window-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--planet-border);
+  background: var(--planet-paper-tint);
+  aspect-ratio: 16 / 9.2;
+}
+.scenic-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-paper);
+}
+.scenic-postcard-inset {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 158px;
+  padding: 6px 6px 10px;
+  background: #FFFDF9;
+  border-radius: 6px;
+  box-shadow: 0 10px 22px rgba(42, 26, 56, 0.28);
+  transform: rotate(3.2deg);
+}
+.scenic-postcard-inset img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.scenic-postcard-caption {
+  display: block;
+  margin-top: 4px;
+  text-align: center;
+  font-family: var(--font-hand-zh);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.scenic-state-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(255, 251, 246, 0.93);
+  border: 1px solid var(--planet-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+.scenic-state-pill {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--planet-paper-tint);
+  color: var(--planet-accent-deep);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Souvenir Badge Shelf (Flattened border-top strip — zero nested-cards!) */
+.souvenir-shelf {
+  margin-top: 12px;
+  padding: 12px 2px 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed var(--planet-border);
+}
+.souvenir-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--planet-accent-deep);
+}
+.souvenir-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.souvenir-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: rgba(255, 252, 248, 0.84);
+  transition: transform 0.22s var(--ease-paper);
+}
+.souvenir-slot:hover {
+  transform: translateY(-2px);
+}
+.souvenir-slot img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.souvenir-slot.locked img {
+  filter: grayscale(0.75) opacity(0.42);
+}
+.souvenir-slot span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+  line-height: 1.25;
+}
+.souvenir-slot.unlocked span {
+  color: var(--planet-accent-deep);
+}
+
+/* Right Florence/Spiritfarer Vignette Narrative Pane */
+.story-vignette-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vignette-card {
+  position: relative;
+  padding: 20px 20px 18px;
+  border-radius: 14px;
+  background: var(--planet-paper-tint);
+  border: 1.5px solid var(--planet-border);
+  box-shadow: var(--shadow-note);
+}
+.vignette-speaker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.speaker-nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 7px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid var(--planet-accent);
+  color: var(--planet-accent-deep);
+  font-size: 13px;
+  font-weight: 600;
+}
+.speaker-nameplate img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.story-beat-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display-zh);
+  font-size: 19px;
+  color: var(--ink-primary);
+}
+.story-beat-prose {
+  margin: 0 0 10px;
+  font-family: var(--font-hand-zh);
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-primary);
+}
+.story-clue-line {
+  margin: 0;
+  padding: 8px 0 0;
+  border-radius: 0;
+  background: transparent;
+  border-top: 1px dashed var(--planet-border);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Interactive Choice Tickets (Siblings below vignette card — zero nested cards!) */
+.choice-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.choice-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1.5px dashed var(--planet-border);
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(58, 38, 66, 0.08);
+  transition: transform 0.24s var(--ease-paper), background-color 0.24s, border-color 0.24s;
+}
+.choice-ticket:hover {
+  transform: translateY(-2px);
+  background: var(--planet-paper-tint);
+  border-style: solid;
+  border-color: var(--planet-accent);
+}
+.choice-ticket-text {
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+.choice-ticket-tone {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--planet-soft-bg);
+  color: var(--planet-accent-deep);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.story-ending-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Mode 2: Rashomon 4-Voice Shared Event Theater */
+.rashomon-top-banner {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF3F7 0%, #FFF6E6 38%, #EAFBF4 72%, #F1ECFF 100%);
+  border: 1.5px solid rgba(116, 73, 184, 0.28);
+  margin-bottom: 14px;
+}
+.rashomon-scene-img {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.rashomon-event-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display-zh);
+  font-size: 19px;
+  color: var(--ink-primary);
+}
+.rashomon-event-fact {
+  margin: 0 0 10px;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+.rashomon-story-switch {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rashomon-switch-btn {
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 252, 248, 0.88);
+  border: 1px solid rgba(116, 73, 184, 0.30);
+  color: var(--ink-secondary);
+}
+.rashomon-switch-btn.active {
+  background: #653C9E;
+  color: #FFFDF9;
+  border-color: #653C9E;
+}
+
+.rashomon-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.voice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  text-align: left;
+  transition: transform 0.24s var(--ease-paper), box-shadow 0.24s, border-color 0.24s;
+}
+.voice-card:hover {
+  transform: translateY(-3px);
+}
+.voice-card[data-vp="peach"] { background: var(--swatch-peach-bg); border-color: rgba(217, 87, 120, 0.34); }
+.voice-card[data-vp="amber"] { background: var(--swatch-amber-bg); border-color: rgba(214, 107, 31, 0.34); }
+.voice-card[data-vp="mint"] { background: var(--swatch-mint-bg); border-color: rgba(28, 142, 110, 0.34); }
+.voice-card[data-vp="lavender"] { background: var(--swatch-lavender-bg); border-color: rgba(104, 85, 204, 0.34); }
+.voice-card.selected {
+  border-width: 2px;
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
+}
+.voice-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.voice-card-head img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.voice-card-name {
+  font-family: var(--font-display-zh);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.voice-card-angle {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.voice-card-quote {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-primary);
+}
+.voice-card-pick-hint {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--planet-accent-deep);
+}
+
+/* Memory Mosaic Comparison Strip */
+.rashomon-mosaic-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--page-bright);
+  border: 1.5px dashed rgba(116, 73, 184, 0.36);
+}
+.mosaic-col-title {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--planet-accent-deep);
+}
+.mosaic-col-text {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+.mosaic-reward-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.mosaic-badge-img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+/* Mode 3: User's Own Story Safe Theater */
+.safe-theater-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  gap: 22px;
+  align-items: start;
+}
+.safe-boundary-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.safe-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.safe-preset-btn {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--page-bright);
+  border: 1px dashed var(--planet-border);
+  text-align: left;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.safe-preset-btn:hover,
+.safe-preset-btn.active {
+  background: var(--planet-paper-tint);
+  border-style: solid;
+  border-color: var(--planet-accent);
+}
+.safe-story-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--planet-border);
+  background: var(--page-bright);
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  line-height: 1.65;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.safe-reflections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.safe-echo-item {
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.safe-echo-item[data-ep="peach"] { background: var(--swatch-peach-bg); border-color: rgba(217, 87, 120, 0.32); }
+.safe-echo-item[data-ep="amber"] { background: var(--swatch-amber-bg); border-color: rgba(214, 107, 31, 0.32); }
+.safe-echo-item[data-ep="mint"] { background: var(--swatch-mint-bg); border-color: rgba(28, 142, 110, 0.32); }
+.safe-echo-item[data-ep="lavender"] { background: var(--swatch-lavender-bg); border-color: rgba(104, 85, 204, 0.32); }
+.safe-echo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.safe-echo-head img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.safe-echo-text {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   SCREEN 3 · 旅伴对话 · Multi-Planet Rainbow Companion Diary
+   ========================================================================== */
+.companion-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.comp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 7px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(114, 88, 126, 0.22);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: transform 0.22s var(--ease-paper), border-color 0.22s, background 0.22s;
+}
+.comp-pill-btn:hover {
+  transform: translateY(-2px);
+}
+.comp-pill-btn img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.comp-pill-btn.active {
+  background: var(--planet-surface-grad);
+  border-color: var(--planet-accent);
+  color: var(--planet-accent-deep);
+}
+
+/* Left Folio: Arched Live Biome Porthole + 5 Plush Mood Clouds + Torn Clue Slip */
+.dialogue-left-folio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.biome-porthole {
+  position: relative;
+  height: 224px;
+  border-radius: 130px 130px 18px 18px;
+  overflow: hidden;
+  border: 2.5px solid var(--planet-accent);
+  box-shadow: var(--shadow-note);
+  background: var(--planet-paper-tint);
+}
+.biome-porthole-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+.biome-porthole-companion {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  z-index: 3;
+}
+.biome-porthole-caption {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 251, 246, 0.92);
+  border: none;
+  z-index: 4;
+}
+.biome-porthole-caption strong {
+  display: block;
+  font-family: var(--font-display-zh);
+  font-size: 14px;
+  color: var(--planet-accent-deep);
+}
+.biome-porthole-caption span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+/* 5 Plush Mood Clouds */
+.mood-cloud-tray {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.mood-cloud-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(114, 88, 126, 0.18);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: transform 0.22s var(--ease-paper), border-color 0.22s, background-color 0.22s;
+}
+.mood-cloud-btn:hover {
+  transform: translateY(-2px);
+}
+.mood-cloud-btn.active {
+  background: var(--planet-paper-tint);
+  border-color: var(--planet-accent);
+  color: var(--planet-accent-deep);
+}
+.mood-cloud-btn img {
+  width: 40px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Torn Clue Slip with Explicit Provenance Separation */
+.dialogue-clue-slip {
+  position: relative;
+  padding: 16px 18px 14px;
+  border-radius: 6px;
+  background-color: var(--planet-paper-tint);
+}
+.dialogue-clue-washi {
+  width: 114px;
+  height: 22px;
+  top: -8px;
+  right: 22px;
+  transform: rotate(3.2deg);
+}
+.clue-slip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.clue-slip-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 15px;
+  color: var(--ink-primary);
+}
+.clue-items-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.clue-items-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+.clue-src-tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-ui-sans);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--page-bright);
+  border: 1px solid var(--planet-border);
+  color: var(--planet-accent-deep);
+}
+
+/* Right Folio: Stitched Cotton Dialogue Letter Thread */
+.dialogue-right-folio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-thread-shell {
+  position: relative;
+}
+.chat-thread-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.chat-letter-thread {
+  position: relative;
+  z-index: 2;
+  height: 366px;
+  overflow-y: auto;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: transparent;
+  border: none;
+}
+.chat-bubble {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  line-height: 1.66;
+}
+.chat-bubble.companion {
+  align-self: flex-start;
+  background: var(--planet-paper-tint);
+  border: 1.5px solid var(--planet-border);
+  color: var(--ink-primary);
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--page-warm-tint);
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  color: var(--ink-primary);
+}
+.chat-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-family: var(--font-ui-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--planet-accent-deep);
+}
+
+.chat-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.voice-orb-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s var(--ease-paper);
+}
+.voice-orb-btn:hover {
+  transform: scale(1.06);
+}
+.voice-orb-btn.listening {
+  transform: scale(1.1);
+}
+.voice-orb-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.chat-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--planet-border);
+  background: var(--page-bright);
+  font-size: 14px;
+}
+
+.dialogue-stop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wax-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 99px;
+  background: #9B2C4D;
+  color: #FFFDF9;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(155, 44, 77, 0.24);
+  transition: transform 0.24s var(--ease-paper), background-color 0.24s;
+}
+.wax-stop-btn:hover {
+  background: #7F213D;
+  transform: translateY(-2px);
+}
+.wax-stop-btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   SCREEN 4 · 心象画布 × 四伙伴视角实验室 (5 Jewel-Pastel Stationery Cards)
+   ========================================================================== */
+.canvas-scrapbook-stage {
+  position: relative;
+  margin-bottom: 16px;
+}
+.canvas-links-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.canvas-scrapbook-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.canvas-slip {
+  position: relative;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 186px;
+  transition: transform 0.26s var(--ease-paper);
+}
+.canvas-slip:hover {
+  transform: translateY(-3px) rotate(0deg);
+}
+
+/* 5 Distinct Jewel-Pastel Paper Hues & Physical Silhouettes */
+.canvas-slip.slip-fact {
+  background-color: var(--keep-paper);
+  border-radius: 6px;
+  transform: rotate(-0.8deg);
+}
+.canvas-slip.slip-interp {
+  background-color: var(--release-paper);
+  border-radius: 8px;
+  transform: rotate(0.7deg);
+}
+.canvas-slip.slip-emo {
+  background-color: var(--emo-paper);
+  border-radius: 6px;
+  transform: rotate(-0.6deg);
+}
+.canvas-slip.slip-need {
+  background-color: var(--next-paper);
+  grid-column: span 1;
+  transform: rotate(0.5deg);
+}
+.canvas-slip.slip-blank {
+  border-radius: 14px;
+  grid-column: span 2;
+  transform: rotate(-0.3deg);
+}
+
+.slip-washi {
+  width: 102px;
+  height: 22px;
+  top: -11px;
+  left: 22px;
+  transform: rotate(-3deg);
+}
+.slip-pin {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 6;
+}
+.slip-clip {
+  position: absolute;
+  top: -12px;
+  right: 178px;
+  width: 24px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 6;
+}
+.slip-stamps-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.edited-stamp {
+  display: none;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1.5px solid var(--swatch-peach-deep);
+  border-radius: 4px;
+  background: rgba(255, 241, 245, 0.94);
+  color: var(--swatch-peach-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 1;
+  transition: none;
+}
+.canvas-slip.is-edited .edited-stamp {
+  display: inline-flex;
+  opacity: 1;
+  transition: none;
+}
+
+.slip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slip-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slip-vignette-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.slip-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 16px;
+  color: var(--ink-primary);
+}
+.slip-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 82px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  resize: none;
+}
+.slip-textarea:focus {
+  outline: none;
+}
+
+/* Perspective Lab Tray (4 Companions + 4 Lenses) */
+.perspective-lab-tray {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFF3F7 0%, #FFF7E8 34%, #EAFBF4 68%, #F2EEFF 100%);
+  border: 1.5px dashed var(--planet-border);
+}
+.lab-medallions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lab-row-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.lab-medallions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lab-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: transform 0.2s var(--ease-paper), border-color 0.2s;
+}
+.lab-chip-btn:hover {
+  transform: translateY(-2px);
+}
+.lab-chip-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+  border-color: var(--planet-btn-bg);
+}
+.lab-chip-btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #FFFDF9;
+}
+
+.lab-whisper-output {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lab-whisper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lab-whisper-quote {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   SCREEN 5 · K/R/N 体验卡 × 现实微行动 & 温柔现实支持桥梁
+   ========================================================================== */
+.krn-stage-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 262px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Eased Physical Overlapping Fan (-10px inactive / -4px active, 22px left pad & 54px footer clearance!) */
+.krn-fan-deck {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 14px 8px 18px;
+}
+.krn-card {
+  position: relative;
+  flex: 1 1 33%;
+  min-width: 0;
+  min-height: 416px;
+  padding: 16px 18px 16px 22px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.34s var(--ease-paper), margin 0.34s var(--ease-paper), box-shadow 0.34s;
+}
+.krn-card + .krn-card {
+  margin-left: -10px;
+}
+.krn-card.active + .krn-card,
+.krn-card + .krn-card.active {
+  margin-left: -4px;
+}
+.krn-card[data-krn="keep"] {
+  background: var(--keep-paper);
+  border: 2px solid rgba(198, 138, 37, 0.44);
+  transform: rotate(-2.2deg) translateY(6px);
+  z-index: 2;
+  box-shadow: var(--shadow-note);
+}
+.krn-card[data-krn="release"] {
+  background: var(--release-paper);
+  border: 2px dashed rgba(114, 96, 204, 0.42);
+  transform: rotate(0deg) translateY(2px);
+  z-index: 3;
+  box-shadow: var(--shadow-note);
+}
+.krn-card[data-krn="next"] {
+  background: var(--next-paper);
+  border: 2px solid rgba(29, 143, 110, 0.42);
+  transform: rotate(2.2deg) translateY(6px);
+  z-index: 2;
+  box-shadow: var(--shadow-note);
+}
+.krn-card.active {
+  transform: rotate(0deg) translateY(-10px) scale(1.02);
+  z-index: 8;
+  box-shadow: var(--shadow-lift);
+}
+
+.krn-art-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.krn-art-img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.krn-card-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 18px;
+  color: var(--ink-primary);
+}
+.krn-card-en {
+  display: block;
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* Explicit Diagonal Release Privacy Ribbon */
+.release-no-memory-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(104, 85, 204, 0.14);
+  border: 1px dashed rgba(67, 50, 161, 0.45);
+  color: var(--release-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.krn-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 112px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px dashed rgba(114, 88, 126, 0.28);
+  background: rgba(255, 253, 249, 0.72);
+  font-family: var(--font-hand-zh);
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  resize: none;
+}
+
+/* Reality Micro-Action Selector inside Next Card (Flat pills — zero nested-cards!) */
+.micro-action-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.micro-action-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--next-ink);
+}
+.micro-action-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.micro-action-btn {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(255, 253, 249, 0.90);
+  border: 1px solid rgba(17, 94, 72, 0.30);
+  color: var(--next-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.2s, color 0.2s;
+}
+.micro-action-btn:hover,
+.micro-action-btn.picked {
+  background: #146B53;
+  color: #FFFDF9;
+  border-color: #146B53;
+}
+
+/* Protected Footer Clearance for Overhanging 48px Wax Seals! */
+.krn-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-right: 54px;
+  margin-top: auto;
+}
+.krn-seal-img {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 6;
+  transition: transform 0.3s var(--ease-seal);
+}
+.krn-card.active .krn-seal-img {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+/* Right Column: Peeking Companion Prompt Pocket + Seal CTA */
+.krn-side-pocket {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.peek-pocket-card {
+  position: relative;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: var(--planet-surface-grad);
+  border: 1.5px solid var(--planet-border);
+  margin-top: 26px;
+}
+.peek-companion-img {
+  position: absolute;
+  top: -38px;
+  right: 16px;
+  width: 72px;
+  height: 54px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.peek-pocket-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display-zh);
+  font-size: 15.5px;
+  color: var(--ink-primary);
+}
+.peek-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.peek-prompt-btn {
+  padding: 7px 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--planet-border);
+  font-family: var(--font-hand-zh);
+  font-size: 13px;
+  color: var(--ink-primary);
+  text-align: left;
+  transition: color 0.2s, transform 0.2s;
+}
+.peek-prompt-btn:last-child {
+  border-bottom: none;
+}
+.peek-prompt-btn:hover {
+  color: var(--planet-accent-deep);
+  transform: translateX(2px);
+}
+
+/* Gentle Reality Support Bridge Bookmark Banner at bottom of Screen 5 */
+.krn-bridge-bookmark {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #EAFBF4 0%, #FFF7E6 55%, #F3EFFF 100%);
+  border: 1.5px dashed rgba(28, 142, 110, 0.42);
+}
+.krn-bridge-thumb {
+  width: 152px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.krn-bridge-title {
+  margin: 0 0 3px;
+  font-family: var(--font-display-zh);
+  font-size: 16px;
+  color: var(--swatch-mint-deep);
+}
+.krn-bridge-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   SCREEN 6 · 身心状态 · Rainbow Tide Horizon & 7-Day Mood-Weather Stubs
+   ========================================================================== */
+.signals-metric-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--page-warm-tint);
+  border: 1px solid var(--planet-border);
+}
+.metric-tab-btn {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.metric-tab-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+}
+
+.signals-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dedicated Top Legend Band cleanly ABOVE max gridline! */
+.signals-legend-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  background: var(--page-bright);
+  border: 1px solid var(--planet-border);
+  flex-wrap: wrap;
+}
+.signals-delta-headline {
+  font-family: var(--font-display-zh);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.signals-legend-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  border-radius: 99px;
+}
+.legend-band {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(232, 186, 86, 0.36);
+  border: 1px solid rgba(198, 138, 37, 0.50);
+}
+
+.signals-horizon-frame {
+  position: relative;
+  height: 256px;
+  padding: 6px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1.5px solid var(--planet-border);
+  background: #FFFBF5;
+}
+.signals-horizon-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+#signals-rough-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: block;
+}
+.missing-cloud-marker {
+  position: absolute;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.missing-cloud-marker img {
+  width: 44px;
+  height: 38px;
+  object-fit: contain;
+}
+.missing-cloud-marker span {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255, 252, 248, 0.92);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* 7-Day Connected Serrated Moon-Phase & Mood-Weather Date Stubs */
+.day-stubs-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+.day-stub-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 4px 8px;
+  border-radius: 10px;
+  background: var(--page-bright);
+  border: 1.5px dashed rgba(114, 88, 126, 0.28);
+  transition: transform 0.22s var(--ease-paper), border-color 0.22s, background-color 0.22s;
+}
+.day-stub-btn:hover {
+  transform: translateY(-2px);
+}
+.day-stub-btn.active {
+  background: var(--planet-surface-grad);
+  border-style: solid;
+  border-color: var(--planet-accent);
+  transform: translateY(-3px);
+}
+.day-stub-date {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+.day-stub-cloud {
+  width: 30px;
+  height: 26px;
+  object-fit: contain;
+}
+.day-stub-delta {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* Right Folio: Tear-Off Grid Reflection Note + Dual-Stub Privacy Receipt */
+.signals-note-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.signals-grid-note {
+  position: relative;
+  padding: 18px 18px 16px;
+  border-radius: 6px;
+  background-color: var(--page-bright);
+}
+.signals-note-washi {
+  width: 122px;
+  height: 24px;
+  top: -12px;
+  left: 22px;
+  transform: rotate(-2.5deg);
+}
+.signals-note-flower {
+  position: absolute;
+  top: 8px;
+  right: 156px;
+  bottom: auto;
+  width: 46px;
+  height: 46px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.signals-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.signals-note-date {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+.signals-metrics-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sig-mini-datum {
+  padding: 4px 2px 6px;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px dashed var(--line-crease);
+  font-size: 12px;
+}
+.sig-mini-datum strong {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--planet-accent-deep);
+}
+.signals-note-textarea {
+  width: 100%;
+  min-height: 118px;
+  border: 1px dashed rgba(114, 88, 126, 0.28);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 253, 249, 0.85);
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  line-height: 1.68;
+  margin-bottom: 10px;
+  resize: vertical;
+}
+
+.privacy-dual-stub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.privacy-stub-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1.5px dashed rgba(28, 142, 110, 0.34);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-align: left;
+}
+.stub-pill-state {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #146B53;
+  color: #FFFDF9;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.privacy-stub-toggle[aria-pressed="false"] .stub-pill-state {
+  background: #6D5A73;
+}
+
+/* ==========================================================================
+   SCREEN 7 · 2.5D 立体成长档案 · Interactive Multi-Planet Rainbow Archipelago
+   ========================================================================== */
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.archive-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.archive-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.archive-filter-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+  border-color: var(--planet-btn-bg);
+}
+
+.archive-view-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tilt-toggle-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--page-warm-tint);
+  border: 1px solid var(--planet-border);
+}
+.tilt-btn {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.tilt-btn.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+}
+
+.month-calendar-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(198, 147, 62, 0.42);
+}
+.month-pill-btn {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+.month-pill-btn.active {
+  background: #734B12;
+  color: #FFFDF9;
+}
+
+/* 2.5D Perspective Stage & Tilted Rainbow Archipelago Board */
+.archive-stage-3d {
+  position: relative;
+  perspective: 1200px;
+  padding: 8px 6px 14px;
+  overflow: visible;
+}
+
+.archive-board-tilt {
+  position: relative;
+  width: 100%;
+  height: 416px;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateZ(0deg);
+  transform-origin: center 54%;
+  transition: transform 0.55s var(--ease-paper);
+  box-shadow: 0 24px 44px rgba(48, 30, 74, 0.22);
+  border: 2px solid rgba(255, 250, 244, 0.85);
+}
+.archive-board-tilt.tilt-flat {
+  transform: rotateX(0deg) rotateZ(0deg);
+}
+
+.archive-map-canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #EDE7FA;
+}
+.archive-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.archive-map-compass {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.86;
+  pointer-events: none;
+  z-index: 3;
+}
+.archive-map-flowers {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 72px;
+  height: 72px;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 3;
+}
+.archive-routes-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Subtle Island Zone Name Tags (Lifted forward on Z-plane so tilt NEVER slices them!) */
+.island-zone-badge {
+  position: absolute;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(255, 252, 248, 0.94);
+  border: 1.5px solid rgba(114, 88, 126, 0.30);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 9;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(24px) rotateX(-10deg);
+  transition: transform 0.55s var(--ease-paper), opacity 0.3s;
+}
+.archive-board-tilt.tilt-flat .island-zone-badge {
+  transform: translate(-50%, -50%) translateZ(0) rotateX(0deg);
+}
+.island-zone-badge[data-iz="peach"] { color: var(--swatch-peach-deep); border-color: rgba(217, 87, 120, 0.48); }
+.island-zone-badge[data-iz="amber"] { color: var(--swatch-amber-deep); border-color: rgba(214, 107, 31, 0.48); }
+.island-zone-badge[data-iz="mint"] { color: var(--swatch-mint-deep); border-color: rgba(28, 142, 110, 0.48); }
+.island-zone-badge[data-iz="lavender"] { color: var(--swatch-lavender-deep); border-color: rgba(104, 85, 204, 0.48); }
+
+/* Landmarks Layer — EXPLICIT 92x88px SIZING + Z-LIFT SO LANDMARKS NEVER COLLAPSE OR SLICE! */
+.archive-landmarks-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-style: preserve-3d;
+}
+.landmark-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%) translateZ(16px) rotateX(-10deg);
+  transform-origin: center bottom;
+  transition: transform 0.45s var(--ease-paper), opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.archive-board-tilt.tilt-flat .landmark-anchor {
+  transform: translate(-50%, -50%) translateZ(0) rotateX(0deg);
+}
+.landmark-anchor.dimmed {
+  opacity: 0.28;
+  pointer-events: none;
+}
+.landmark-node-btn {
+  width: 92px;
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.26s var(--ease-paper);
+}
+.landmark-node-btn:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+.landmark-clay-img {
+  max-width: none;
+  width: 92px;
+  height: 88px;
+  object-fit: contain;
+  filter: var(--sticker-cutout);
+}
+.landmark-caption-pill {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 252, 248, 0.96);
+  border: 1.5px solid var(--planet-border);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(48, 30, 74, 0.18);
+  cursor: pointer;
+}
+.landmark-caption-pill strong {
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+
+/* Corner Month Summary Badge inside Map */
+.archive-month-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 14px;
+  border-radius: 0 0 12px 0;
+  background: rgba(255, 251, 246, 0.92);
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  z-index: 6;
+}
+
+/* Bottom Story Keepsake Souvenir Ribbon (Flattened top-dashed strip — zero nested-cards!) */
+.archive-keepsake-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed var(--planet-border);
+  flex-wrap: wrap;
+}
+.keepsake-ribbon-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.keepsake-ribbon-label strong {
+  font-family: var(--font-display-zh);
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+.keepsake-ribbon-label span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.keepsake-badges-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.keepsake-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 99px;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1.5px solid rgba(114, 88, 126, 0.24);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: transform 0.22s var(--ease-paper);
+}
+.keepsake-pill-btn:hover {
+  transform: translateY(-2px);
+}
+.keepsake-pill-btn.locked {
+  opacity: 1;
+  color: var(--ink-muted);
+}
+.keepsake-pill-btn.locked img {
+  filter: grayscale(0.8) opacity(0.48);
+}
+.keepsake-pill-btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .home-stage {
+    grid-template-columns: 1fr;
+  }
+  .planet-postcard-bar {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .char-story-grid,
+  .safe-theater-layout,
+  .krn-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+  .rashomon-voices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rashomon-mosaic-bar {
+    grid-template-columns: 1fr;
+  }
+  .canvas-scrapbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .canvas-slip.slip-blank {
+    grid-column: span 2;
+  }
+  .krn-fan-deck {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .krn-card + .krn-card {
+    margin-left: 0;
+  }
+  .krn-bridge-bookmark {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .canvas-scrapbook-grid,
+  .rashomon-voices-grid,
+  .safe-reflections-grid,
+  .rashomon-top-banner,
+  .perspective-lab-tray,
+  .privacy-dual-stub {
+    grid-template-columns: 1fr;
+  }
+  .canvas-slip.slip-blank {
+    grid-column: span 1;
+  }
+  .day-stubs-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

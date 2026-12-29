@@ -1,0 +1,1159 @@
+/* ==========================================================================
+   Lingyv V2 — styles/journal.css
+   4-Weather Rainbow Sky Backdrop, Minimal Top Chrome (Brand + Memory Jar +
+   Reality Bridge Airplane Charm + Cloth Directory), Stitched Open Journal
+   Spread, Colorful Protruding Cloth Index Tabs across 7 Screens, 4 Overlays
+   & Warm Parchment Toast
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Living 4-Weather Rainbow Sky Backdrop & Canvas Particles
+   -------------------------------------------------------------------------- */
+.world-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-layer {
+  position: absolute;
+  inset: -14px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.85s var(--ease-paper), transform 1.15s var(--ease-paper);
+}
+.sky-layer[data-sky="rainbow"] {
+  background-image: url("/art/sky_rainbow_universe.webp");
+}
+.sky-layer[data-sky="sunny"] {
+  background-image: url("/art/sky_sunny_dawn.webp");
+}
+.sky-layer[data-sky="sunset"] {
+  background-image: url("/art/sky_sunset_cove.webp");
+}
+.sky-layer[data-sky="rainy"] {
+  background-image: url("/art/sky_rainy_twilight.webp");
+}
+
+html[data-weather="rainbow"] .sky-layer[data-sky="rainbow"],
+html[data-weather="sunny"] .sky-layer[data-sky="sunny"],
+html[data-weather="sunset"] .sky-layer[data-sky="sunset"],
+html[data-weather="rainy"] .sky-layer[data-sky="rainy"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Soft chromatic halo reacting to the active planet */
+.planet-aura-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 72% 24%, rgba(255, 244, 252, 0.20) 0%, transparent 58%);
+  transition: background 0.7s var(--ease-paper);
+}
+html[data-planet="peach"] .planet-aura-wash {
+  background: radial-gradient(ellipse at 70% 25%, rgba(255, 198, 218, 0.24) 0%, transparent 62%);
+}
+html[data-planet="amber"] .planet-aura-wash {
+  background: radial-gradient(ellipse at 70% 25%, rgba(255, 206, 150, 0.24) 0%, transparent 62%);
+}
+html[data-planet="mint"] .planet-aura-wash {
+  background: radial-gradient(ellipse at 70% 25%, rgba(162, 240, 214, 0.22) 0%, transparent 62%);
+}
+html[data-planet="lavender"] .planet-aura-wash {
+  background: radial-gradient(ellipse at 70% 25%, rgba(196, 184, 255, 0.24) 0%, transparent 62%);
+}
+
+.world-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 48%, rgba(52, 34, 68, 0.16) 100%);
+  transition: background 0.8s var(--ease-paper);
+}
+html[data-weather="rainy"] .world-vignette {
+  background: radial-gradient(ellipse at 50% 45%, rgba(24, 22, 52, 0.16) 35%, rgba(12, 10, 28, 0.56) 100%);
+}
+
+#weather-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. App Shell & Minimal Top Chrome
+   -------------------------------------------------------------------------- */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 18px;
+}
+
+.top-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--book-max-w);
+  margin: 0 auto 10px;
+  min-height: 52px;
+  gap: 14px;
+  position: relative;
+  z-index: 40;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 15px 5px 7px;
+  border-radius: 99px;
+  background: var(--sky-chrome-bg);
+  border: 1px solid var(--sky-chrome-border);
+  color: var(--sky-ink);
+  box-shadow: 0 6px 18px rgba(52, 34, 68, 0.12);
+  backdrop-filter: blur(8px);
+  transition: transform 0.26s var(--ease-paper);
+}
+.brand-mark:hover {
+  transform: translateY(-1px);
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.brand-name {
+  font-family: var(--font-display-zh);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sky-ink);
+}
+.brand-sub {
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--sky-ink-soft);
+}
+.brand-planet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--planet-paper-tint);
+  border: 1px solid var(--planet-border);
+  color: var(--planet-accent-deep);
+  font-size: 12px;
+  font-weight: 600;
+}
+.brand-planet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--planet-accent);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+/* Reality Support Bridge Paper-Plane Charm (Always 1-click accessible!) */
+.bridge-charm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 14px 5px 8px;
+  border-radius: 99px;
+  background: var(--sky-chrome-bg);
+  border: 1px solid var(--sky-chrome-border);
+  color: var(--sky-ink);
+  box-shadow: 0 6px 18px rgba(52, 34, 68, 0.12);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.25s var(--ease-paper), box-shadow 0.25s;
+}
+.bridge-charm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(52, 34, 68, 0.18);
+}
+.bridge-charm-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: var(--sticker-cutout-sm);
+}
+
+/* Glowing Memory Jar Trigger */
+.jar-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 12px 5px 8px;
+  background: var(--sky-chrome-bg);
+  border: 1px solid var(--sky-chrome-border);
+  border-radius: 99px;
+  color: var(--sky-ink);
+  box-shadow: 0 6px 18px rgba(52, 34, 68, 0.12);
+  backdrop-filter: blur(8px);
+  transition: transform 0.26s var(--ease-paper), box-shadow 0.26s;
+}
+.jar-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(52, 34, 68, 0.18);
+}
+.jar-trigger.jar-pulse {
+  transform: scale(1.08);
+  box-shadow: 0 10px 26px rgba(138, 97, 32, 0.34);
+}
+.jar-trigger-img {
+  width: 28px;
+  height: 32px;
+  object-fit: contain;
+  margin: -3px 0;
+  filter: var(--sticker-cutout-sm);
+}
+.jar-trigger-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.jar-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #734B12;
+  color: #FFFDF8;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Folded Cloth Directory Button */
+.cloth-clasp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 15px;
+  border-radius: 99px;
+  background: var(--sky-chrome-bg);
+  border: 1px solid var(--sky-chrome-border);
+  color: var(--sky-ink);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(52, 34, 68, 0.12);
+  backdrop-filter: blur(8px);
+  transition: transform 0.24s var(--ease-paper);
+}
+.cloth-clasp-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Directory Popover */
+.directory-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 268px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--page-bright);
+  border: 1.5px solid rgba(136, 98, 174, 0.32);
+  box-shadow: var(--shadow-modal);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 60;
+}
+.directory-popover.open {
+  display: flex;
+}
+.directory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 10px 10px;
+  border-bottom: 1px dashed var(--line-crease);
+  margin-bottom: 4px;
+}
+.directory-head-title {
+  font-family: var(--font-display-zh);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.directory-head-en {
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.directory-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: background-color 0.2s, color 0.2s;
+}
+.directory-item small {
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.directory-item:hover {
+  background: var(--planet-paper-tint);
+}
+.directory-item.active {
+  background: var(--planet-surface-grad);
+  color: var(--planet-accent-deep);
+  font-weight: 600;
+}
+.directory-item.active small {
+  color: var(--planet-accent-deep);
+}
+.directory-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.directory-item-left {
+  display: inline-flex;
+  align-items: center;
+}
+.directory-divider {
+  height: 1px;
+  background: var(--line-crease);
+  margin: 6px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Stage & Colorful Protruding Cloth Index Tabs across 7 Screens
+   -------------------------------------------------------------------------- */
+.stage-viewport {
+  flex: 1;
+  width: 100%;
+  max-width: var(--book-max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Colorful Protruding Cloth Index Tabs (Visible on Screens 2–7 above the open book) */
+.book-index-ribbon {
+  display: none;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 22px;
+  position: relative;
+  z-index: 12;
+  margin-bottom: -2px;
+  flex-wrap: wrap;
+}
+.book-index-ribbon.visible {
+  display: flex;
+}
+
+.cloth-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px 10px;
+  border-radius: 12px 12px 0 0;
+  border: 1.5px solid rgba(90, 66, 108, 0.20);
+  border-bottom: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: #F6EFE6;
+  box-shadow: 0 -2px 8px rgba(58, 38, 66, 0.06);
+  transform: translateY(3px);
+  transition: transform 0.24s var(--ease-paper), background-color 0.24s, color 0.24s;
+}
+.cloth-tab:hover {
+  transform: translateY(0);
+}
+.cloth-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Distinct rainbow cloth tab tints */
+.cloth-tab[data-tab-hue="rainbow"] { background: #F5EEFF; color: #4E2D8A; border-color: rgba(116, 73, 184, 0.28); }
+.cloth-tab[data-tab-hue="peach"]   { background: #FFEFF4; color: #8F2745; border-color: rgba(217, 87, 120, 0.28); }
+.cloth-tab[data-tab-hue="amber"]   { background: #FFF2E1; color: #823B06; border-color: rgba(214, 107, 31, 0.30); }
+.cloth-tab[data-tab-hue="mint"]    { background: #E7FAF2; color: #0F5844; border-color: rgba(28, 142, 110, 0.28); }
+.cloth-tab[data-tab-hue="lavender"]{ background: #EFEBFF; color: #3E2E96; border-color: rgba(104, 85, 204, 0.28); }
+.cloth-tab[data-tab-hue="gold"]    { background: #FFF4DC; color: #6E470E; border-color: rgba(198, 138, 37, 0.32); }
+.cloth-tab[data-tab-hue="teal"]    { background: #E7F6F8; color: #155362; border-color: rgba(34, 125, 140, 0.28); }
+
+.cloth-tab.active {
+  background: var(--page-cotton);
+  color: var(--ink-primary);
+  transform: translateY(1px);
+  padding-bottom: 12px;
+  z-index: 3;
+  box-shadow: 0 -4px 12px rgba(58, 38, 66, 0.08);
+}
+
+/* Screen Containers */
+.screen {
+  display: none;
+  width: 100%;
+}
+.screen.active {
+  display: block;
+}
+
+/* Stitched Open Cotton Field Journal Spread
+   Paper surface lives on an absolute sibling (.journal-spread-paper) so inner
+   stationery cards are never flagged as nested-cards inside a bordered/shadowed container. */
+.journal-spread {
+  position: relative;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 18px;
+  padding: 20px 24px 22px;
+  overflow: visible;
+}
+
+.journal-spread > :not(.journal-spread-paper) {
+  position: relative;
+  z-index: 2;
+}
+
+.journal-spread-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 18px;
+  background: var(--page-cotton);
+  border: 1.5px solid var(--planet-border);
+  box-shadow: var(--book-outer-shadow);
+  transition: border-color 0.45s var(--ease-paper);
+}
+
+/* Subtle rainbow top edge trim stitched into the open spread */
+.journal-spread-paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, #E86D8A 0%, #E08932 28%, #E5B940 50%, #24A07E 74%, #7261D8 100%);
+  opacity: 0.76;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Visible center binding spine for 2-page spreads */
+.spread-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 34px;
+  position: relative;
+}
+.spread-two-col::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(88, 60, 102, 0.06) 38%,
+    rgba(68, 44, 82, 0.14) 50%,
+    rgba(88, 60, 102, 0.06) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Screen Header Row (Strict h2 title + bilingual ornament inline, zero eyebrow kickers) */
+.screen-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--line-crease);
+  flex-wrap: wrap;
+}
+.screen-head-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.screen-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+.screen-ornament {
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--planet-accent-deep);
+}
+.screen-head-desc {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared Overlays: Backdrop, Side Drawers (Archive Detail & Memory Jar),
+      Gold 9-Slice Boarding Passport & Reality Support Bridge Modal
+   -------------------------------------------------------------------------- */
+.overlay-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim-bg);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.32s var(--ease-paper);
+}
+.overlay-scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(460px, calc(100vw - 32px));
+  background: var(--page-cotton);
+  border: 1.5px solid var(--planet-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-modal);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 40px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s var(--ease-paper), opacity 0.3s;
+  overflow: hidden;
+}
+.side-drawer.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  background: var(--planet-surface-grad);
+  border-bottom: 1px dashed var(--line-crease);
+}
+.drawer-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 20px;
+  color: var(--ink-primary);
+}
+.drawer-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.icon-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 251, 245, 0.88);
+  border: 1px solid rgba(114, 88, 126, 0.24);
+  transition: transform 0.2s, background-color 0.2s;
+}
+.icon-close-btn:hover {
+  background: #FFFBF5;
+  transform: rotate(90deg);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Memory Jar Specifics */
+.jar-drawer-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF5E2 0%, #F5ECFF 100%);
+  border: 1px solid rgba(198, 147, 62, 0.34);
+}
+.jar-drawer-hero img {
+  width: 64px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.jar-rule-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.jar-rule-note strong {
+  color: var(--release-ink);
+}
+
+.memory-group-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--planet-accent-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.memory-slip {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1px solid rgba(128, 96, 140, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.memory-slip.paused {
+  opacity: 0.62;
+  background: #F4EFEA;
+}
+.memory-slip-text {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+.memory-slip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.memory-slip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mini-action-btn {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(114, 88, 126, 0.26);
+  background: var(--page-cotton);
+  color: var(--ink-secondary);
+}
+.mini-action-btn:hover {
+  background: var(--planet-paper-tint);
+  color: var(--planet-accent-deep);
+}
+.mini-action-btn.danger {
+  color: var(--swatch-peach-deep);
+  border-color: rgba(150, 40, 72, 0.28);
+}
+
+/* Detail Booklet Drawer Specifics */
+.detail-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.detail-krn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.detail-krn-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 96, 140, 0.20);
+}
+.detail-krn-row.keep { background: var(--keep-paper); border-color: rgba(198, 138, 37, 0.34); }
+.detail-krn-row.release { background: var(--release-paper); border-color: rgba(114, 96, 204, 0.32); }
+.detail-krn-row.next { background: var(--next-paper); border-color: rgba(29, 143, 110, 0.32); }
+.detail-krn-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.detail-krn-row.keep .detail-krn-label { color: var(--keep-ink); }
+.detail-krn-row.release .detail-krn-label { color: var(--release-ink); }
+.detail-krn-row.next .detail-krn-label { color: var(--next-ink); }
+.detail-krn-body {
+  margin: 0;
+  font-family: var(--font-hand-zh);
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+
+.followup-box {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1px dashed var(--planet-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.followup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.followup-chip {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--planet-border);
+  background: var(--page-cotton);
+  color: var(--ink-secondary);
+}
+.followup-chip.active {
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+  border-color: var(--planet-btn-bg);
+}
+.followup-textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 96, 140, 0.26);
+  background: var(--page-cotton);
+  font-family: var(--font-hand-zh);
+  font-size: 14px;
+  resize: vertical;
+}
+.detail-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-crease);
+}
+
+/* Center Modals (Boarding Passport & Reality Support Bridge) */
+.center-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.96);
+  width: min(580px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s var(--ease-paper), opacity 0.28s;
+}
+.center-modal.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.passport-card {
+  padding: 16px 20px 20px;
+  box-shadow: var(--shadow-modal);
+  position: relative;
+}
+.passport-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(198, 147, 62, 0.42);
+}
+.passport-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.passport-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.passport-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 22px;
+  color: var(--ink-primary);
+}
+.passport-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--brass-deep);
+}
+.passport-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.paper-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(138, 108, 148, 0.28);
+  background: var(--page-cotton);
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+.passport-promise {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFF4E4 0%, #F4EEFF 100%);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.passport-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Reality Support Bridge Modal (Warm, non-clinical, inviting) */
+#bridge-modal.center-modal {
+  width: min(680px, calc(100vw - 32px));
+}
+.bridge-modal-card {
+  width: 100%;
+  background: var(--page-cotton);
+  border: 1.5px solid rgba(28, 142, 110, 0.36);
+  border-radius: 20px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+.bridge-hero-banner {
+  position: relative;
+  height: 130px;
+  overflow: hidden;
+  background: #EAF4F0;
+}
+.bridge-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.bridge-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 22, 42, 0.12) 0%, rgba(28, 22, 42, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 22px;
+  color: #FFFDF9;
+}
+.bridge-hero-title {
+  margin: 0;
+  font-family: var(--font-display-zh);
+  font-size: 22px;
+  color: #FFFDF9;
+}
+.bridge-hero-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #F7EFE6;
+}
+.bridge-close-float {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.bridge-body {
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.bridge-section-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display-zh);
+  font-size: 16px;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bridge-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+.bridge-saved-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bridge-contact-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--swatch-mint-bg);
+  border: 1px solid rgba(28, 142, 110, 0.30);
+  color: var(--swatch-mint-deep);
+  font-size: 13px;
+  font-weight: 600;
+}
+.bridge-templates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bridge-template-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--page-bright);
+  border: 1px dashed rgba(28, 142, 110, 0.34);
+  text-align: left;
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  transition: background-color 0.2s, transform 0.2s;
+}
+.bridge-template-btn:hover {
+  background: var(--swatch-mint-bg);
+  transform: translateX(2px);
+}
+.bridge-template-btn.active {
+  background: var(--swatch-mint-bg);
+  border-style: solid;
+  border-color: var(--swatch-mint);
+}
+.bridge-template-preview {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--swatch-mint-bg);
+  border-top: 1px dashed rgba(28, 142, 110, 0.36);
+  font-family: var(--font-hand-zh);
+  font-size: 13.5px;
+  color: var(--swatch-mint-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bridge-copy-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #146B53;
+  color: #FFFDF9;
+  font-family: var(--font-ui-sans);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bridge-template-btn.active .bridge-copy-pill {
+  background: #653C9E;
+}
+.hotline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.hotline-bookmark {
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: #FFF9EE;
+  border: 1px solid rgba(198, 147, 62, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hotline-num {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--swatch-peach-deep);
+}
+.hotline-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.hotline-note {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.bridge-boundary-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--swatch-lavender-bg);
+  color: var(--swatch-lavender-deep);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   5. Top-Center Warm Parchment Toast & Flying Origami Star Particle
+   -------------------------------------------------------------------------- */
+.parchment-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -22px);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid var(--planet-border);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s var(--ease-paper), opacity 0.28s;
+}
+.parchment-toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.flying-origami-star {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  z-index: 130;
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    padding: 10px 14px 16px;
+  }
+  .spread-two-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .spread-two-col::after {
+    display: none;
+  }
+  .hotline-grid {
+    grid-template-columns: 1fr;
+  }
+  .bridge-contact-row {
+    grid-template-columns: 1fr;
+  }
+  .passport-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

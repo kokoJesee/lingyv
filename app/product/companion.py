@@ -10,7 +10,7 @@ from typing import Literal, Sequence
 
 from app.schemas.session import Message
 
-CompanionId = Literal["shiguang", "weilan", "qiyu"]
+CompanionId = Literal["shiguang", "juyan", "langzai", "ronger", "weilan", "qiyu"]
 
 COMPANIONS: dict[str, dict[str, object]] = {
     "shiguang": {
@@ -19,6 +19,27 @@ COMPANIONS: dict[str, dict[str, object]] = {
         "family": "家人会在晚潮前点亮三盏灯：一盏给发生过的事，一盏给还没想明白的事，还有一盏给沉默。",
         "school": "学校教孩子把还没有答案的事说得更准确，不要求他们最快长大。",
         "society": "帮助不是把别人拉到自己的答案里，而是留一盏可以回头的路灯。",
+    },
+    "juyan": {
+        "name": "橘盐", "planet": "橘尾屿", "constellation": "琥珀茶屋 · 暖港书阁",
+        "belief": "电量见底本来就是正当理由，守住边界不需要附赠三百字愧疚说明。",
+        "family": "家里有一只用金漆修补过的暖橘茶杯，大家相信带着修补痕迹也能盛得住滚烫的热茶。",
+        "school": "港口书阁教小猫把『已经发生的事实』和『自己脑补的剧本』轻轻分成两张纸。",
+        "society": "橘尾屿的店门口常挂着『今日电量歇业』的木牌，大家彼此尊重休息的权利。",
+    },
+    "langzai": {
+        "name": "浪仔", "planet": "虹汐湾", "constellation": "海风灯塔 · 半程避雨亭",
+        "belief": "遇到阵雨及时折返不是搞砸计划，在半路亭子里分完零食也是完整的一趟出发。",
+        "family": "家人每次出门都会多带两颗橘子糖，相信一个两分钟的现实小动作往往比长篇复盘更能松绑。",
+        "school": "灯塔学校不评比谁走得最快，只练习在天气变化时护住自己和同行人的脚步。",
+        "society": "海湾居民习惯在雨后挂起彩旗，提醒彼此偏离计划的半程也会长出自己的彩虹。",
+    },
+    "ronger": {
+        "name": "绒耳", "planet": "苔月秘森", "constellation": "月光温室 · 蕨叶窗台",
+        "belief": "允许留白、慢一点和暂时不寄出的草稿，本身就是很完整的自我照顾。",
+        "family": "温室温养着一盒月光蕨叶，大家习惯并肩听雨，不强迫每一段沉默都立刻变成结论。",
+        "school": "秘森课堂允许把写满又划掉的信折成纸飞机停在窗台，等准备好时再决定要不要起飞。",
+        "society": "这里的每个人都珍视『还没想清楚也没关系』的缓冲空间，不催促任何人立刻振作。",
     },
     "weilan": {
         "name": "未蓝", "planet": "弦月环", "constellation": "北岸学校 · 候鸟区",

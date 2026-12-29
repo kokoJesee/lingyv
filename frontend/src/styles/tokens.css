@@ -1,0 +1,563 @@
+/* ==========================================================================
+   Lingyv V2 — Rainbow Multi-Planet Story Journal
+   styles/tokens.css — Rainbow + 4-Planet Chromatic Tokens, 4 Weather Skies,
+   WCAG AA+ Ink System, Typography Voices & Tactile Paper Utilities
+   ========================================================================== */
+
+:root {
+  /* Outer Sky Backdrop Fallback (Non-cream iridescent sky tint) */
+  --sky-fallback: #DDE2F7;
+
+  /* Anchor Warm Cotton-Paper Substrate (Shared across all 4 planets) */
+  --page-cotton: #FAF4EB;
+  --page-bright: #FFFBF5;
+  --page-warm-tint: #F4ECE0;
+  --vellum-blank: rgba(255, 252, 255, 0.78);
+
+  /* Warm Plum-Sepia Inks (WCAG AAA on cotton surfaces) */
+  --ink-primary: #332436;
+  --ink-secondary: #513F56;
+  --ink-muted: #5F4C63;
+  --line-crease: rgba(114, 88, 126, 0.19);
+  --line-ruled: rgba(154, 126, 146, 0.22);
+
+  /* Antique Brass & Universal Accents */
+  --brass-gold: #C6933E;
+  --brass-soft: #E8CA88;
+  --brass-deep: #704910;
+  --rose-blush: #D95B7D;
+  --rose-deep: #962848;
+
+  /* ------------------------------------------------------------------------
+     Active Planet Chromatic Theme (Default: rainbow — Prism Cosmos)
+     Every deep ink & solid button fill verified >= 5.5:1 WCAG AA+
+     ------------------------------------------------------------------------ */
+  --planet-accent: #7449B8;
+  --planet-accent-deep: #532E8F;
+  --planet-btn-bg: #653C9E;
+  --planet-btn-hover: #532E8F;
+  --planet-secondary: #D9688A;
+  --planet-paper-tint: #F7F1FF;
+  --planet-paper-alt: #FFF3F7;
+  --planet-surface-grad: linear-gradient(135deg, #F3E8FF 0%, #FFEAF2 52%, #E6F8F2 100%);
+  --planet-border: rgba(116, 73, 184, 0.34);
+  --planet-soft-bg: rgba(116, 73, 184, 0.11);
+
+  /* Static Per-Planet Swatches (For multi-planet badges, tabs & archive islands) */
+  --swatch-peach: #D95778;
+  --swatch-peach-deep: #962848;
+  --swatch-peach-bg: #FFF1F5;
+  --swatch-peach-grad: linear-gradient(135deg, #FFE6EE 0%, #FFF3DE 100%);
+
+  --swatch-amber: #D66B1F;
+  --swatch-amber-deep: #8A3F06;
+  --swatch-amber-bg: #FFF4E6;
+  --swatch-amber-grad: linear-gradient(135deg, #FFE8CA 0%, #DFF5F3 100%);
+
+  --swatch-mint: #1C8E6E;
+  --swatch-mint-deep: #115E48;
+  --swatch-mint-bg: #EAFBF4;
+  --swatch-mint-grad: linear-gradient(135deg, #D7F7EA 0%, #FFF6CE 100%);
+
+  --swatch-lavender: #6855CC;
+  --swatch-lavender-deep: #4332A1;
+  --swatch-lavender-bg: #F3EFFF;
+  --swatch-lavender-grad: linear-gradient(135deg, #E9E2FF 0%, #DEF0FF 100%);
+
+  /* K/R/N & Canvas Jewel-Pastel Tokens */
+  --keep-gold: #C68A25;
+  --keep-ink: #704910;
+  --keep-paper: #FFF5E0;
+  --release-lav: #7260CC;
+  --release-ink: #4332A1;
+  --release-paper: #F2EEFF;
+  --next-mint: #1D8F6E;
+  --next-ink: #115E48;
+  --next-paper: #EAFBF4;
+  --emo-peach: #D95778;
+  --emo-ink: #962848;
+  --emo-paper: #FFF0F5;
+
+  /* Weather-Adaptive Chrome & Shadows (Default: rainbow aurora) */
+  --sky-ink: #332436;
+  --sky-ink-soft: #4F3D58;
+  --sky-chrome-bg: rgba(255, 251, 246, 0.90);
+  --sky-chrome-border: rgba(136, 98, 174, 0.34);
+  --book-outer-shadow: 0 22px 54px rgba(56, 38, 78, 0.18), 0 6px 16px rgba(56, 38, 78, 0.08);
+  --scrim-bg: rgba(34, 24, 52, 0.44);
+
+  /* Offset Plum-Sepia Elevation Ladder (Zero zero-offset dark glows!) */
+  --shadow-note: 0 8px 20px rgba(58, 38, 66, 0.11), 0 2px 6px rgba(58, 38, 66, 0.06);
+  --shadow-lift: 0 18px 36px rgba(58, 38, 66, 0.16), 0 4px 12px rgba(58, 38, 66, 0.08);
+  --shadow-modal: 0 26px 60px rgba(34, 22, 48, 0.28);
+
+  /* Die-Cut White Cardstock Sticker Contour */
+  --sticker-cutout:
+    drop-shadow(1.8px 0 0 #FFFDF9)
+    drop-shadow(-1.8px 0 0 #FFFDF9)
+    drop-shadow(0 1.8px 0 #FFFDF9)
+    drop-shadow(0 -1.8px 0 #FFFDF9)
+    drop-shadow(0 6px 12px rgba(58, 38, 66, 0.16));
+
+  --sticker-cutout-sm:
+    drop-shadow(1.3px 0 0 #FFFDF9)
+    drop-shadow(-1.3px 0 0 #FFFDF9)
+    drop-shadow(0 1.3px 0 #FFFDF9)
+    drop-shadow(0 -1.3px 0 #FFFDF9)
+    drop-shadow(0 4px 8px rgba(58, 38, 66, 0.14));
+
+  /* Phosphor Duotone Icon Tint Filters (100% offline-safe) */
+  --icon-ink-filter: brightness(0) saturate(100%) invert(15%) sepia(16%) saturate(1120%) hue-rotate(256deg) brightness(94%) contrast(94%);
+  --icon-brass-filter: brightness(0) saturate(100%) invert(34%) sepia(66%) saturate(820%) hue-rotate(15deg) brightness(90%) contrast(96%);
+  --icon-rose-filter: brightness(0) saturate(100%) invert(24%) sepia(56%) saturate(1720%) hue-rotate(316deg) brightness(92%) contrast(94%);
+  --icon-cream-filter: brightness(0) saturate(100%) invert(98%) sepia(24%) saturate(360%) hue-rotate(324deg) brightness(102%) contrast(98%);
+  --icon-mint-filter: brightness(0) saturate(100%) invert(26%) sepia(44%) saturate(1120%) hue-rotate(122deg) brightness(92%) contrast(94%);
+  --icon-lav-filter: brightness(0) saturate(100%) invert(22%) sepia(52%) saturate(2250%) hue-rotate(232deg) brightness(90%) contrast(96%);
+  --icon-amber-filter: brightness(0) saturate(100%) invert(29%) sepia(78%) saturate(1350%) hue-rotate(8deg) brightness(88%) contrast(96%);
+
+  /* Motion & Dimensions */
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-seal: cubic-bezier(0.16, 1, 0.3, 1);
+  --book-max-w: 1320px;
+}
+
+/* ==========================================================================
+   Per-Planet Chromatic Themes (html[data-planet="..."])
+   ========================================================================== */
+
+/* Planet 1 · 云岚星 (Morning Peach & Gold — 拾光) */
+html[data-planet="peach"] {
+  --planet-accent: #D95778;
+  --planet-accent-deep: #962848;
+  --planet-btn-bg: #A82E50;
+  --planet-btn-hover: #8C2240;
+  --planet-secondary: #D4942C;
+  --planet-paper-tint: #FFF2F6;
+  --planet-paper-alt: #FFF8EB;
+  --planet-surface-grad: linear-gradient(135deg, #FFE4ED 0%, #FFF4DD 100%);
+  --planet-border: rgba(217, 87, 120, 0.36);
+  --planet-soft-bg: rgba(217, 87, 120, 0.11);
+}
+
+/* Planet 2 · 橘尾屿 (Sunset Amber & Sea-Salt Teal — 橘盐) */
+html[data-planet="amber"] {
+  --planet-accent: #D66B1F;
+  --planet-accent-deep: #8A3F06;
+  --planet-btn-bg: #9D480A;
+  --planet-btn-hover: #7E3805;
+  --planet-secondary: #227D8C;
+  --planet-paper-tint: #FFF5E8;
+  --planet-paper-alt: #EAF8F7;
+  --planet-surface-grad: linear-gradient(135deg, #FFE8C8 0%, #DCF5F3 100%);
+  --planet-border: rgba(214, 107, 31, 0.38);
+  --planet-soft-bg: rgba(214, 107, 31, 0.12);
+}
+
+/* Planet 3 · 虹汐湾 (Coastal Aurora Mint & Sun Gold — 浪仔) */
+html[data-planet="mint"] {
+  --planet-accent: #1C8E6E;
+  --planet-accent-deep: #115E48;
+  --planet-btn-bg: #146B53;
+  --planet-btn-hover: #0E5440;
+  --planet-secondary: #CF921E;
+  --planet-paper-tint: #EAFBF4;
+  --planet-paper-alt: #FFF9E4;
+  --planet-surface-grad: linear-gradient(135deg, #D5F7EA 0%, #FFF7CE 100%);
+  --planet-border: rgba(28, 142, 110, 0.36);
+  --planet-soft-bg: rgba(28, 142, 110, 0.11);
+}
+
+/* Planet 4 · 苔月秘森 (Moonlit Lavender & Fern Sky — 绒耳) */
+html[data-planet="lavender"] {
+  --planet-accent: #6855CC;
+  --planet-accent-deep: #4332A1;
+  --planet-btn-bg: #4F3CB8;
+  --planet-btn-hover: #3D2D96;
+  --planet-secondary: #377BD1;
+  --planet-paper-tint: #F3EFFF;
+  --planet-paper-alt: #EAF5FF;
+  --planet-surface-grad: linear-gradient(135deg, #E8E1FF 0%, #DCF0FF 100%);
+  --planet-border: rgba(104, 85, 204, 0.36);
+  --planet-soft-bg: rgba(104, 85, 204, 0.11);
+}
+
+/* ==========================================================================
+   4-Weather Sky Adaptive Tokens (html[data-weather="..."])
+   ========================================================================== */
+html[data-weather="sunny"] {
+  --sky-fallback: #D7E5F6;
+  --sky-chrome-bg: rgba(255, 251, 245, 0.90);
+  --sky-chrome-border: rgba(198, 147, 62, 0.42);
+}
+
+html[data-weather="sunset"] {
+  --sky-fallback: #E7C8BD;
+  --sky-chrome-bg: rgba(255, 248, 240, 0.90);
+  --sky-chrome-border: rgba(206, 118, 92, 0.44);
+  --book-outer-shadow: 0 24px 58px rgba(82, 42, 54, 0.22), 0 6px 16px rgba(82, 42, 54, 0.10);
+}
+
+html[data-weather="rainy"] {
+  --sky-fallback: #1C1F38;
+  --page-cotton: #F8F1E5;
+  --page-bright: #FFF9F0;
+  --sky-ink: #FAF3E8;
+  --sky-ink-soft: #EDE3D8;
+  --sky-chrome-bg: rgba(31, 28, 58, 0.88);
+  --sky-chrome-border: rgba(232, 202, 136, 0.46);
+  --book-outer-shadow: 0 26px 64px rgba(10, 8, 24, 0.50), 0 6px 18px rgba(10, 8, 24, 0.28);
+  --scrim-bg: rgba(14, 12, 28, 0.58);
+}
+
+/* ==========================================================================
+   Global Reset & Branded Browser Surfaces
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--sky-fallback);
+  color: var(--ink-primary);
+  font-family: var(--font-ui-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(116, 73, 184, 0.22);
+  color: var(--ink-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 102, 146, 0.38) transparent;
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(132, 102, 146, 0.36);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 73, 184, 0.54);
+}
+
+:focus-visible {
+  outline: 2px solid var(--planet-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #5E4C64;
+  opacity: 1;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ==========================================================================
+   Typography Voices & Icon Utilities
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display-zh);
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+  font-weight: 600;
+}
+
+.font-hand {
+  font-family: var(--font-hand-zh);
+  line-height: 1.72;
+}
+
+.font-ornament {
+  font-family: var(--font-ornament-en);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: var(--icon-ink-filter);
+  pointer-events: none;
+}
+.ui-icon.sm { width: 15px; height: 15px; }
+.ui-icon.lg { width: 22px; height: 22px; }
+.ui-icon.brass { filter: var(--icon-brass-filter); }
+.ui-icon.rose { filter: var(--icon-rose-filter); }
+.ui-icon.cream { filter: var(--icon-cream-filter); }
+.ui-icon.mint { filter: var(--icon-mint-filter); }
+.ui-icon.lav { filter: var(--icon-lav-filter); }
+.ui-icon.amber { filter: var(--icon-amber-filter); }
+
+html[data-weather="rainy"] .chrome-icon {
+  filter: var(--icon-cream-filter);
+}
+
+/* ==========================================================================
+   Tactile Paper & Non-Rectangular Stationery Primitives
+   ========================================================================== */
+
+/* Cotton-paper grain fed by inline SVG #cotton-paper-noise */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  filter: url(#cotton-paper-noise);
+  background: #ECE0CE;
+  z-index: 1;
+}
+.paper-grain > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Profile B1: 9-Slice Antique Gold Filigree Frame */
+.frame-gold-9slice {
+  border: 22px solid transparent;
+  border-image: url("/stationery/frame-gold-9slice.svg") 64 / 22px round;
+  background-color: var(--page-bright);
+  background-clip: border-box;
+  border-radius: 6px;
+}
+
+/* Profile B2: 9-Slice Hand-Stitched Cotton Frame */
+.frame-stitched-9slice {
+  border: 18px solid transparent;
+  border-image: url("/stationery/frame-stitched-9slice.svg") 48 / 18px round;
+  background-color: var(--page-bright);
+  background-clip: border-box;
+  border-radius: 10px;
+}
+
+/* Profile A: 3-Band Deckle Torn-Edge Cotton Note */
+.deckle-note {
+  position: relative;
+  background-color: var(--page-bright);
+  box-shadow: var(--shadow-note);
+}
+.deckle-note::before,
+.deckle-note::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  background-color: inherit;
+  z-index: 2;
+}
+.deckle-note::before {
+  top: -9px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 Q6 2 14 5 T28 4 T43 6 T58 3 T73 5 T89 4 T104 6 T120 4 L120 10 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 Q6 2 14 5 T28 4 T43 6 T58 3 T73 5 T89 4 T104 6 T120 4 L120 10 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 10px;
+  mask-size: 120px 10px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+.deckle-note::after {
+  bottom: -9px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L120 0 L120 5 Q112 9 102 6 T84 7 T66 5 T48 8 T30 5 T14 7 T0 4 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L120 0 L120 5 Q112 9 102 6 T84 7 T66 5 T48 8 T30 5 T14 7 T0 4 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 10px;
+  mask-size: 120px 10px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 26px,
+    var(--line-ruled) 26px,
+    var(--line-ruled) 27px
+  );
+  background-position: 0 8px;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(140, 118, 152, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 118, 152, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Profile C: Iridescent Translucent Vellum Tracing Paper ("留白") */
+.vellum-paper {
+  background: linear-gradient(135deg, rgba(255, 246, 252, 0.78) 0%, rgba(244, 248, 255, 0.76) 55%, rgba(242, 255, 249, 0.76) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px dashed rgba(116, 73, 184, 0.44);
+  box-shadow: 0 8px 20px rgba(68, 48, 92, 0.08);
+}
+
+/* Profile D: Perforated Postage Stamp Silhouette */
+.stamp-perforated {
+  position: relative;
+  border: 1.5px dashed rgba(104, 85, 204, 0.44);
+  box-shadow: var(--shadow-note);
+}
+
+/* Profile E: Die-Cut Stickers & Patterned Washi Tape */
+.die-cut {
+  filter: var(--sticker-cutout);
+}
+.die-cut-sm {
+  filter: var(--sticker-cutout-sm);
+}
+
+.washi-tape {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.93;
+  z-index: 6;
+}
+
+/* Tilted Rubber-Stamp Provenance Mark */
+.rubber-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transform: rotate(-2.4deg);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.rubber-stamp.ink-peach { color: var(--swatch-peach-deep); }
+.rubber-stamp.ink-amber { color: var(--swatch-amber-deep); }
+.rubber-stamp.ink-mint { color: var(--swatch-mint-deep); }
+.rubber-stamp.ink-lav { color: var(--swatch-lavender-deep); }
+.rubber-stamp.ink-brass { color: var(--brass-deep); }
+.rubber-stamp.ink-plum { color: var(--ink-secondary); }
+
+/* Accessible Rainbow Primary & Soft Secondary Buttons */
+.btn-planet-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: var(--planet-btn-bg);
+  color: #FFFDF9;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(58, 38, 72, 0.20);
+  transition: transform 0.25s var(--ease-paper), background-color 0.25s, box-shadow 0.25s;
+}
+.btn-planet-primary:hover {
+  background: var(--planet-btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(58, 38, 72, 0.25);
+}
+
+.btn-paper-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: var(--page-bright);
+  border: 1.5px solid var(--planet-border);
+  color: var(--planet-accent-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(58, 38, 66, 0.08);
+  transition: transform 0.24s var(--ease-paper), background-color 0.24s;
+}
+.btn-paper-secondary:hover {
+  background: var(--planet-paper-tint);
+  transform: translateY(-1px);
+}
+
+.btn-soft-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--planet-soft-bg);
+  color: var(--planet-accent-deep);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.22s, transform 0.22s;
+}
+.btn-soft-ghost:hover {
+  background: var(--planet-paper-tint);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.14s !important;
+  }
+}
