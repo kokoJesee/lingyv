@@ -79,10 +79,6 @@ app.add_middleware(WearableUploadLimit)
 app.include_router(make_support_router(lambda: session_service))
 
 
-app.add_middleware(WearableUploadLimit)
-app.include_router(make_support_router(lambda: session_service))
-
-
 @app.exception_handler(RuntimeFailure)
 @app.exception_handler(LLMError)
 async def handle_agent_error(request: Request, error):
